@@ -1,15 +1,16 @@
-{{- /* Docs pages in sidebar order: each page in data/docs.json, followed by its section's pages. */ -}}
-{{- $pages := slice -}}
+{{- /* Docs pages in sidebar order, each as a dict of page and group title: each page in data/docs.json, followed by its section's pages. */ -}}
+{{- $entries := slice -}}
 {{- range hugo.Data.docs -}}
+  {{- $group := .title -}}
   {{- range .pages -}}
     {{- with site.GetPage . -}}
-      {{- $pages = $pages | append . -}}
+      {{- $entries = $entries | append (dict "page" . "group" $group) -}}
       {{- if .IsSection -}}
         {{- range .RegularPages.ByWeight -}}
-          {{- $pages = $pages | append . -}}
+          {{- $entries = $entries | append (dict "page" . "group" $group) -}}
         {{- end -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- return $pages -}}
+{{- return $entries -}}

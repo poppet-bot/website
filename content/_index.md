@@ -1,13 +1,12 @@
 +++
-title = "Your own little AI assistant."
-heading = "Your own little"
-headingAccent = "AI assistant."
+title = "Your own little AI assistant"
+heading = "Your own little AI assistant."
 status = "In early development"
-note = "Run from source with Bun. Connect your own model provider. Poppet is still unstable, and features may change."
+note = "Runs from source with Bun 1.4.4. Poppet is in early development, so commands and storage formats may change."
 
 [[features]]
-title = "Saved conversations."
-description = "Chat in your terminal, return to a saved conversation, and search what Poppet told you before."
+title = "Saved chats"
+description = "Chat in your terminal, reopen an older chat, and search past replies."
 guide = "docs/chat/"
 label = "Terminal"
 code = """poppet chat sessions
@@ -15,8 +14,8 @@ poppet chat search "project TypeScript"
 poppet chat $session_id"""
 
 [[features]]
-title = "Memory and skills."
-description = "Tell Poppet about yourself and ask it to remember facts. Write procedures you use often and pick one for a chat or task."
+title = "Memory and skills"
+description = "Save facts you want Poppet to keep across chats. Write markdown skills for repeatable work and pass one to any chat or task."
 guide = "docs/memory/"
 label = "Terminal"
 code = """poppet memory set answer.style "Keep answers concise"
@@ -24,21 +23,21 @@ poppet memory list
 poppet chat new --skill weekly-review "Review my Acorn project\""""
 
 [[features]]
-title = "Scheduled tasks."
-description = "Run a prompt once later, or on a repeating schedule. Read the results in your terminal or have them posted to Discord, Slack, or Telegram."
+title = "Scheduled tasks"
+description = "Run a prompt once at a set time or on a cron schedule. Read the output in your terminal or send it to Discord, Slack, or Telegram."
 guide = "docs/tasks/"
 label = "Terminal"
-code = """poppet tasks add daily-summary --cron "0 9 * * *" --tz Europe/London "Summarize my recent conversations"
+code = """poppet tasks add daily-summary --cron "0 9 * * *" --tz Europe/London "Summarize my recent chats"
 poppet tasks list
 poppet tasks pause $task_id"""
 
 [[features]]
-title = "Chat from your messaging apps."
-description = "Talk to Poppet in Discord, Slack, or Telegram. Only you can use the bot. Scheduled results can go to a channel you choose."
+title = "Discord, Slack, and Telegram"
+description = "Message Poppet from Discord, Slack, or Telegram. Only your account can talk to the bot, and scheduled tasks can post to a channel you pick."
 guide = "docs/gateways/"
 label = "Discord thread"
 thread = [
-  { who = "You", text = "@Poppet Every Friday at 09:00 Europe/London, summarize my recent conversations and deliver the result here." },
+  { who = "You", text = "@Poppet Every Friday at 09:00 Europe/London, summarize my recent chats and post the result here." },
   { who = "Poppet", text = "Done. The first summary will arrive here on Friday at 09:00." },
 ]
 
@@ -56,28 +55,28 @@ guide = "docs/mcp/"
 
 [[providers]]
 title = "ChatGPT"
-description = "Use the ChatGPT plan you already have."
+description = "Sign in with your existing ChatGPT plan."
 guide = "docs/providers/openai-chatgpt/"
 
 [[providers]]
 title = "Gemini"
-description = "Google chat models with your AI Studio API key."
+description = "Use Google models with an AI Studio API key."
 guide = "docs/providers/gemini/"
 
 [[providers]]
 title = "OpenRouter"
-description = "Many models, one account."
+description = "Access models from multiple vendors with one API key."
 guide = "docs/providers/openrouter/"
 
 [[providers]]
 title = "OpenCode"
-description = "Paid chat models with workspace credits."
+description = "Use paid models with OpenCode workspace credits."
 guide = "docs/providers/opencode/"
 
 [[providers]]
 title = "OpenCode Go"
-description = "Chat models through your Go subscription."
+description = "Use models included in your OpenCode Go subscription."
 guide = "docs/providers/opencode-go/"
 +++
 
-Chat with Poppet in your terminal, a web browser, Discord, Slack, or Telegram. It runs on your computer, keeps your conversations there, and sends each request to the model provider you choose.
+Talk to Poppet in your terminal, in a browser, or in Discord, Slack, and Telegram. It runs on your computer and saves your history locally. Each message goes directly to the provider you pick.

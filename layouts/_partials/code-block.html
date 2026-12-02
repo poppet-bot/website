@@ -1,0 +1,9 @@
+{{- /* A highlighted code block with a label and a copy button. Takes lang, label, region (the scroll region's accessible name), and code (highlighted HTML). */ -}}
+<div class="code-block" data-lang="{{ .lang }}">
+  <div class="code-header">
+    <span>{{ .label }}</span>
+    {{- /* site.js shows the button when the clipboard is available. */ -}}
+    <button class="copy-button" type="button" aria-live="polite" hidden>Copy</button>
+  </div>
+  <div class="code-scroll" tabindex="0" role="region" aria-label="{{ .region }}">{{ .code }}</div>
+</div>

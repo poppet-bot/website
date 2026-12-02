@@ -70,11 +70,7 @@ const tocLinks = [...document.querySelectorAll(".docs-toc .table-of-contents a[h
 if (tocLinks.length > 0 && "IntersectionObserver" in window) {
   const linkById = new Map(tocLinks.map((link) => [decodeURIComponent(link.getAttribute("href").slice(1)), link]));
   const headings = [...linkById.keys()].map((id) => document.getElementById(id)).filter(Boolean);
-  let activeId = headings[0]?.id;
-
   const setActive = (id) => {
-    if (!id) return;
-    activeId = id;
     for (const [key, link] of linkById) {
       if (key === id) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -82,7 +78,7 @@ if (tocLinks.length > 0 && "IntersectionObserver" in window) {
   };
 
   if (headings.length > 0) {
-    setActive(activeId);
+    setActive(headings[0].id);
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
@@ -96,5 +92,46 @@ if (tocLinks.length > 0 && "IntersectionObserver" in window) {
       { rootMargin: "-16px 0px -70% 0px", threshold: 0 }
     );
     for (const heading of headings) observer.observe(heading);
+  }
+}
+
+// Interactive Dark Broadcast PVM monitor controls on the home page.
+for (const pvm of document.querySelectorAll("[data-pvm]")) {
+  const buttons = [...pvm.querySelectorAll("[data-pvm-input]")];
+  const panels = [...pvm.querySelectorAll("[data-pvm-panel]")];
+  const titleEl = pvm.querySelector("[data-pvm-title]");
+  const badgeEl = pvm.querySelector("[data-pvm-badge]");
+  const powerBtn = pvm.querySelector("[data-pvm-power]");
+
+  const selectInput = (key) => {
+    for (const button of buttons) {
+      button.setAttribute("aria-selected", String(button.dataset.pvmInput === key));
+    }
+    for (const panel of panels) {
+      const active = panel.dataset.pvmPanel === key;
+      panel.setAttribute("aria-hidden", String(!active));
+      if (active) {
+        if (titleEl && panel.dataset.title) titleEl.textContent = panel.dataset.title;
+        if (badgeEl && panel.dataset.badge) badgeEl.textContent = panel.dataset.badge;
+      }
+    }
+  };
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (pvm.classList.contains("is-off")) {
+        pvm.classList.remove("is-off");
+        if (powerBtn) powerBtn.setAttribute("aria-pressed", "true");
+      }
+      selectInput(button.dataset.pvmInput);
+    });
+  }
+
+  if (powerBtn) {
+    powerBtn.addEventListener("click", () => {
+      const turningOff = !pvm.classList.contains("is-off");
+      pvm.classList.toggle("is-off", turningOff);
+      powerBtn.setAttribute("aria-pressed", String(!turningOff));
+    });
   }
 }
