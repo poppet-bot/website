@@ -15,7 +15,7 @@ Every message you send uses your provider account's quota. If you already pay fo
 Install Git and Bun 1.4.4, then download Poppet:
 
 ```sh
-git clone https://github.com/poppet-run/poppet.git
+git clone https://github.com/poppet-bot/poppet.git
 cd poppet
 ```
 

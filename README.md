@@ -4,7 +4,7 @@ The website and user documentation for [Poppet](https://poppet.bot), a personal 
 assistant that runs on your computer.
 
 Visit the [documentation](https://poppet.bot/docs/) to get started, or see the
-[Poppet repository](https://github.com/poppet-run/poppet) for the app source.
+[Poppet repository](https://github.com/poppet-bot/poppet) for the app source.
 
 The Open Graph image is `static/images/poppet-social-wide.png`, a 1200 × 630 card
 sized for link previews. Its source is `assets/images/poppet-social-wide.svg`: the

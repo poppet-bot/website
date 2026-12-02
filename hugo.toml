@@ -6,7 +6,7 @@ enableRobotsTXT = true
 
 [params]
 description = "A small personal AI agent with saved conversations, memory, skills, and scheduled tasks. Run Poppet on your computer with your chosen model provider."
-githubURL = "https://github.com/poppet-run/poppet"
+githubURL = "https://github.com/poppet-bot/poppet"
 
 [markup.tableOfContents]
 startLevel = 2
