@@ -3,19 +3,17 @@
 {{ $hasToc := false }}
 {{ range .Fragments.HeadingsMap }}{{ if ge .Level 2 }}{{ $hasToc = true }}{{ end }}{{ end }}
 {{ $groupTitle := "" }}
-{{ range hugo.Data.docs }}
-  {{ $g := .title }}
-  {{ range .pages }}
-    {{ with site.GetPage . }}
-      {{ if eq .RelPermalink $.RelPermalink }}
-        {{ $groupTitle = $g }}
-      {{ else if .IsSection }}
-        {{ range .RegularPages }}
-          {{ if eq .RelPermalink $.RelPermalink }}
-            {{ $groupTitle = $g }}
-          {{ end }}
-        {{ end }}
-      {{ end }}
+{{ $prev := false }}
+{{ $next := false }}
+{{ $order := partial "docs-order.html" . }}
+{{ range $i, $entry := $order }}
+  {{ if eq $entry.page $ }}
+    {{ $groupTitle = $entry.group }}
+    {{ if gt $i 0 }}
+      {{ $prev = (index $order (sub $i 1)).page }}
+    {{ end }}
+    {{ if lt (add $i 1) (len $order) }}
+      {{ $next = (index $order (add $i 1)).page }}
     {{ end }}
   {{ end }}
 {{ end }}
@@ -36,19 +34,6 @@
       {{ with $groupTitle }}<p class="doc-eyebrow">{{ . }}</p>{{ end }}
       {{ .Content }}
     </article>
-    {{ $prev := false }}
-    {{ $next := false }}
-    {{ $order := partial "docs-order.html" . }}
-    {{ range $i, $page := $order }}
-      {{ if eq $page $ }}
-        {{ if gt $i 0 }}
-          {{ $prev = index $order (sub $i 1) }}
-        {{ end }}
-        {{ if lt (add $i 1) (len $order) }}
-          {{ $next = index $order (add $i 1) }}
-        {{ end }}
-      {{ end }}
-    {{ end }}
     {{ with .Params.next }}
       {{ $next = site.GetPage . }}
       {{ if not $next }}{{ errorf "Missing next guide %s" . }}{{ end }}
@@ -57,13 +42,13 @@
     <nav class="doc-pager" aria-label="Pagination">
       {{ with $prev }}
       <a class="doc-pager-link doc-pager-prev" href="{{ .RelPermalink }}">
-        <span class="doc-pager-label"><span aria-hidden="true">←</span> Previous</span>
+        <span class="doc-pager-label">Previous</span>
         <span class="doc-pager-title">{{ .Title }}</span>
       </a>
       {{ else }}<span></span>{{ end }}
       {{ with $next }}
       <a class="doc-pager-link doc-pager-next" href="{{ .RelPermalink }}">
-        <span class="doc-pager-label">Next <span aria-hidden="true">→</span></span>
+        <span class="doc-pager-label">Next</span>
         <span class="doc-pager-title">{{ .Title }}</span>
       </a>
       {{ end }}
