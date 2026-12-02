@@ -1,9 +1,9 @@
 # Poppet website
 
-The website and user documentation for [Poppet](https://poppet.run), a personal AI
+The website and user documentation for [Poppet](https://poppet.bot), a personal AI
 assistant that runs on your computer.
 
-Visit the [documentation](https://poppet.run/docs/) to get started, or see the
+Visit the [documentation](https://poppet.bot/docs/) to get started, or see the
 [Poppet repository](https://github.com/poppet-run/poppet) for the app source.
 
 The Open Graph image is `static/images/poppet-social-wide.png`, a 1200 × 630 card
