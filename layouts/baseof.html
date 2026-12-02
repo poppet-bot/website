@@ -27,6 +27,8 @@
     {{ $style := resources.Get "css/site.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
     {{ $script := resources.Get "js/site.js" | minify | fingerprint }}
+    {{- /* site.js loads Cloudflare Web Analytics only after a visitor turns it on at /privacy/. */}}
+    {{ with and hugo.IsProduction site.Params.cloudflareAnalyticsToken }}<meta name="cf-beacon-token" content="{{ . }}">{{ end }}
     <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
   </head>
   <body>
@@ -42,7 +44,10 @@
       {{ block "main" . }}{{ end }}
       <footer class="site-footer">
         <span class="footer-mark"><img src="{{ "images/poppet.svg" | relURL }}" width="704" height="620" alt="">poppet.bot</span>
-        <span>A personal project by <a href="https://tomb.io/">Tom Bell</a></span>
+        <span class="footer-links">
+          <a href="{{ "privacy/" | relURL }}"{{ if eq .RelPermalink ("privacy/" | relURL) }} aria-current="page"{{ end }}>Privacy &amp; analytics</a>
+          <span>A personal project by <a href="https://tomb.io/">Tom Bell</a></span>
+        </span>
       </footer>
     </div>
   </body>
