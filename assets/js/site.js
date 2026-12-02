@@ -134,4 +134,17 @@ for (const pvm of document.querySelectorAll("[data-pvm]")) {
       powerBtn.setAttribute("aria-pressed", String(!turningOff));
     });
   }
+
+  const degaussBtn = pvm.querySelector("[data-pvm-degauss]");
+  if (degaussBtn) {
+    let degaussTimer;
+    degaussBtn.addEventListener("click", () => {
+      if (pvm.classList.contains("is-off")) return;
+      pvm.classList.remove("is-degaussing");
+      void pvm.offsetWidth;
+      pvm.classList.add("is-degaussing");
+      clearTimeout(degaussTimer);
+      degaussTimer = setTimeout(() => pvm.classList.remove("is-degaussing"), 450);
+    });
+  }
 }

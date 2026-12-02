@@ -1,8 +1,95 @@
 {{ define "main" }}
-<main class="not-found" id="main">
-  <p class="status">404</p>
-  <h1>A loose thread.</h1>
-  <p>This page doesn't exist. Let's get you back to Poppet.</p>
-  <a class="button" href="{{ site.Home.RelPermalink }}">Back home</a>
+<main class="not-found" id="main" tabindex="-1">
+  <div class="hero not-found-hero">
+    <div class="hero-copy">
+      <p class="hero-kicker">404 · No signal</p>
+      <h1>Nothing on this channel.</h1>
+      <div class="intro">
+        <p>Poppet checked the tuner and this page is not here. Head back home or open the docs.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="button" href="{{ site.Home.RelPermalink }}">Back home</a>
+        <a class="button button-secondary" href="{{ "docs/" | relURL }}">Read the docs</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="pvm" data-pvm>
+        <div class="pvm-top">
+          <span class="pvm-tally" data-pvm-tally><i aria-hidden="true"></i>NO SYNC</span>
+        </div>
+        <div class="pvm-bezel">
+          <div class="pvm-tube" data-pvm-tube>
+            <div class="pvm-tube-inner">
+              <div class="pvm-panels">
+                <div class="pvm-panel pvm-bars-panel" data-pvm-panel="bars" aria-hidden="false">
+                  <div class="pvm-bars" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                  <div class="pvm-osd">
+                    <picture>
+                      <source media="(prefers-reduced-motion: reduce)" srcset="{{ "images/poppet-pixel-transparent.png" | relURL }}">
+                      <img class="hero-mascot" src="{{ "images/poppet-pixel-transparent.gif" | relURL }}" width="48" height="48" alt="Pixel-art Poppet waving from a cream pocket.">
+                    </picture>
+                    <div>
+                      <div class="pvm-osd-code">CH 404 · NO SIGNAL</div>
+                      <div class="pvm-osd-sub">POPPET TEST CARD</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pvm-panel pvm-snow-panel" data-pvm-panel="snow" aria-hidden="true">
+                  <div class="pvm-osd">
+                    <div>
+                      <div class="pvm-osd-code">STATIC · 404 MHz</div>
+                      <div class="pvm-osd-sub">TRY ANOTHER CHANNEL</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pvm-panel" data-pvm-panel="log" aria-hidden="true">
+                  <div class="pvm-tube-head">
+                    <div class="pvm-tube-id">
+                      <picture>
+                        <source media="(prefers-reduced-motion: reduce)" srcset="{{ "images/poppet-pixel-transparent.png" | relURL }}">
+                        <img class="hero-mascot" src="{{ "images/poppet-pixel-transparent.gif" | relURL }}" width="48" height="48" alt="">
+                      </picture>
+                      <div>
+                        <div class="pvm-tube-title">Tuner · Channel 404</div>
+                        <div class="pvm-tube-sub">Local · Not found</div>
+                      </div>
+                    </div>
+                    <span class="pvm-tube-badge">404</span>
+                  </div>
+                  <p><b>You&gt;</b> Find this page</p>
+                  <p class="pvm-trace">↳ router.lookup 404</p>
+                  <p class="pvm-reply">Nothing on poppet.bot matches that path. Try heading back home.</p>
+                </div>
+              </div>
+
+              <div class="pvm-tube-foot" aria-hidden="true">
+                <span>CH 404</span>
+                <span>NO SIGNAL <span class="cursor"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pvm-bay">
+          <div class="pvm-inputs" role="tablist" aria-label="Test channels">
+            <button class="pvm-btn" type="button" role="tab" aria-selected="true" data-pvm-input="bars">BARS</button>
+            <button class="pvm-btn" type="button" role="tab" aria-selected="false" data-pvm-input="snow">SNOW</button>
+            <button class="pvm-btn" type="button" role="tab" aria-selected="false" data-pvm-input="log">LOG</button>
+          </div>
+          <div class="pvm-right-controls">
+            <button class="pvm-btn" type="button" data-pvm-degauss>DEGAUSS</button>
+            <button class="pvm-pwr" type="button" aria-pressed="true" data-pvm-power title="Toggle monitor power">
+              <i aria-hidden="true"></i>PWR
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
 {{ end }}

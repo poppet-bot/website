@@ -703,8 +703,75 @@ h1 {
 .footer-mark img { width: 26px; height: auto; }
 .site-footer a { text-decoration-color: var(--line-strong); }
 .site-footer a:hover { color: var(--cream); }
-.not-found { flex: 1; padding: 80px 0; }
-.not-found > p:not(.status) { color: var(--muted); line-height: 1.7; margin: 24px 0; }
+.not-found { flex: 1; display: flex; align-items: center; }
+.not-found-hero { width: 100%; }
+
+/* 404 CRT test card, static snow, and degauss */
+.pvm-bars-panel, .pvm-snow-panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 218px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.pvm-bars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  opacity: 0.78;
+}
+.pvm-bars i:nth-child(1) { background: #e8dec8; }
+.pvm-bars i:nth-child(2) { background: #e6be6a; }
+.pvm-bars i:nth-child(3) { background: #7db4b5; }
+.pvm-bars i:nth-child(4) { background: #7da67d; }
+.pvm-bars i:nth-child(5) { background: #b585b8; }
+.pvm-bars i:nth-child(6) { background: #e07b58; }
+.pvm-bars i:nth-child(7) { background: #3b5587; }
+
+.pvm-snow-panel {
+  background:
+    repeating-radial-gradient(circle at 20% 30%, rgb(244 234 216 / 0.14) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.06) 0 2px, rgb(0 0 0 / 0.25) 2px 4px),
+    #141c2c;
+}
+.pvm-osd {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgb(11 16 27 / 0.92);
+  border: 1px solid rgb(255 180 138 / 0.45);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.55);
+}
+.pvm-osd-code {
+  color: var(--apricot);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.pvm-osd-sub {
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.pvm.is-degaussing .pvm-tube-inner {
+  animation: pvm-degauss 420ms ease-out;
+}
+@keyframes pvm-degauss {
+  0% { transform: scale(1, 1); filter: hue-rotate(0deg) saturate(1); }
+  20% { transform: scale(1.04, 0.94) skewX(3deg); filter: hue-rotate(55deg) saturate(2); }
+  45% { transform: scale(0.97, 1.03) skewX(-2deg); filter: hue-rotate(-40deg) saturate(1.6); }
+  72% { transform: scale(1.015, 0.99) skewX(1deg); filter: hue-rotate(15deg) saturate(1.2); }
+  100% { transform: scale(1, 1); filter: hue-rotate(0deg) saturate(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pvm.is-degaussing .pvm-tube-inner { animation: none; }
+}
 
 /* Code & Syntax Highlighting */
 pre, code { font-family: var(--font-mono); }
