@@ -45,5 +45,8 @@
         <span>A personal project by <a href="https://tomb.io/">Tom Bell</a></span>
       </footer>
     </div>
+    {{ if hugo.IsProduction }}
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9f9b4526d9924403ac86bd30acf289e4"}'></script><!-- End Cloudflare Web Analytics -->
+    {{ end }}
   </body>
 </html>
