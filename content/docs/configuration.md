@@ -224,4 +224,4 @@ With `chat.logTimings` set to `true`, Poppet writes how long each step took to t
 
 Poppet logs up to 128 KiB of reasoning per answer by default. Change this with [`limits.replyTextBytes`](#timeouts-and-limits). While `chat.logReasoning` is on, an answer with more reasoning than that fails.
 
-Both are off by default. Reasoning can include private details from your messages and tools, so keep the log private. Neither setting changes how hard the model thinks. Restart the worker after you change them.
+Both are off by default. Reasoning can include private details from your messages and tools, so keep the log private. Neither setting changes the model's reasoning effort. Restart the worker after you change them.

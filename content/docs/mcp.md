@@ -5,7 +5,7 @@ description = "Give Poppet tools from other apps and services, and choose exactl
 
 # MCP tools
 
-MCP is a standard way for apps and services to offer tools to an AI assistant. An MCP server might let Poppet look up records in a database, read your notes, or create calendar events. Poppet can connect to MCP servers that run as programs on your computer, and to remote servers on the internet.
+MCP is a standard way for apps and services to offer tools to an AI assistant. An MCP server can give Poppet tools such as looking up a record or reading your notes. Poppet can connect to MCP servers that run as programs on your computer, and to remote servers on the internet.
 
 MCP is off until you add a server. You then choose which of its tools Poppet can use. Poppet never uses a tool you have not allowed.
 
@@ -117,7 +117,7 @@ Poppet uses an allowed tool only when your current message asks for it.
 
 A web page or tool result could contain text written to trick Poppet. Once Poppet reads a web page or an MCP result during an answer, it stops using MCP tools for the rest of that answer. You can then ask again in a new message.
 
-If you trust a server enough to keep using it after that, add `"availableAfterUntrusted": true` to its entry. This helps with servers where Poppet first reads documentation and then acts. Text Poppet has read can then influence its next calls to that server.
+If you trust a server enough to keep using it after that, add `"availableAfterUntrusted": true` to its entry. Use this when Poppet must read documentation from the server before it can act. Text Poppet has read can then affect its next calls to that server.
 
 ### Scheduled tasks
 
@@ -153,15 +153,11 @@ For tools that change things, such as `update_record`, you can ask Poppet to rev
 
 A tool cannot be in both `reviewedTools` and `scheduledTools`, since `scheduledTools` is only for tools that change nothing. Restart the worker after editing. Before each call to a reviewed tool, Poppet asks your model whether the call matches what you asked for, as it does for [commands](commands.md#how-review-works). The review can allow the call, deny it, or ask you.
 
-When it asks you, Poppet shows the server, tool, target, expected effects, review reason, and arguments. Long values are shortened. If **Show details** appears, use it to read the full call details before deciding.
+When it asks you, Poppet shows the server, tool, target, expected effects, review reason, and arguments. It shortens long values. If **Show details** appears, use it to read the full call before deciding.
 
-You can answer in a [messaging gateway](gateways/_index.md) conversation or [from the terminal](commands.md#answer-approvals-from-the-terminal). Discord, Slack, and Telegram show **Approve once** and **Deny** buttons. You can also reply with `/approve <id>` or `/deny <id>` if you have the approval ID. **Approve once** covers one call. A request expires after one hour by default, set with [`timeouts.approvalSeconds`](configuration.md#timeouts-and-limits). In [web chat](web-chat.md#approve-an-action), the reply pauses and shows **Approve once** and **Deny** in the conversation. A call started in terminal chat cannot wait for approval. Ask again in web chat or a gateway.
+Answer in a [messaging gateway](gateways/_index.md) session or [from the terminal](commands.md#answer-approvals-from-the-terminal). Discord, Slack, and Telegram show **Approve once** and **Deny**. You can also reply with `/approve <id>` or `/deny <id>` if you have the approval ID. In [web chat](web-chat.md#approve-an-action), the reply pauses with the same choices. A call started in terminal chat cannot wait for approval. Ask again in web chat or a gateway. The web chat [Needs you inbox](web-chat.md#approvals-across-conversations) also lists pending MCP requests from gateways and scheduled tasks.
 
-The web chat [Needs you inbox](web-chat.md#approvals-across-conversations) also lets you answer pending MCP requests from gateways and scheduled tasks.
-
-**Always allow** saves a rule for the server name, tool name, and remote origin when present. It covers later calls with different arguments, so check the rule summary before saving it. You can also use `/approve-always <id>` or `poppet approvals approve <id> --always`. See [saved approval rules](commands.md#save-an-approval-rule) to list and revoke rules. Rules do not override a denied review, grant access to tools you have not allowed, or apply to scheduled runs or after untrusted content. A matching rule can supply approval in terminal and web chat without waiting.
-
-Pending approvals survive a worker restart until they expire. While Poppet waits, other conversations can use its place. In a gateway, reply with `/cancel` to cancel the waiting answer, or send a new message in the same session to replace it. An ended approval cannot run the action. A late reply tells you how it ended. See [approval requests](commands.md#approve-a-command) for restart and cancellation behavior.
+Buttons, expiry, restart behavior, and `/cancel` match [approval requests](commands.md#approve-a-command). **Always allow** saves a rule for the server name, tool name, and remote origin when present. It covers later calls with different arguments, so check the rule summary before saving it. You can also use `/approve-always <id>` or `poppet approvals approve <id> --always`. See [saved approval rules](commands.md#save-an-approval-rule) to list and revoke rules. Rules do not override a denied review, grant tools you have not allowed, apply to scheduled runs, or apply after untrusted content. A matching rule can approve a call in terminal and web chat without waiting.
 
 The details of the call appear in the thread, so use a private channel if they are private.
 

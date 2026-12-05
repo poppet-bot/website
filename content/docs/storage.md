@@ -5,7 +5,7 @@ description = "Find your data, see what Poppet keeps, and back it up."
 
 # Storage
 
-Poppet keeps everything on your computer, in one folder called the data directory. It is `~/.config/poppet` unless you [choose another](configuration.md#data-directory).
+Poppet keeps its data on your computer in the data directory. The default is `~/.config/poppet` unless you [choose another](configuration.md#data-directory).
 
 ```text
 config.json       your settings
@@ -33,7 +33,7 @@ poppet store status
 - **Tasks.** Every run and its result, and the task's note and its history.
 - **Skills.** A copy of each skill used in a conversation or task, so later messages use the same version.
 - **Tool reviews.** Review decisions and reasons for shell commands and reviewed MCP calls, with any owner approval or denial. Inspect them with `poppet chat show <session-id>` or `poppet tasks show <task-id>`.
-- **Gateway approvals.** Approval requests and their outcomes, so waiting answers can survive worker restarts and Poppet can explain late replies.
+- **Gateway approvals.** Approval requests and their outcomes, so waiting answers can resume after a worker restart and Poppet can explain late replies.
 - **Saved approval rules.** Reusable permissions, their use counts and last use, and records of revoked rules. They survive restarts. [List or revoke rules](commands.md#list-and-revoke-rules) from the terminal or a gateway.
 - **Search index.** Your messages and Poppet's answers, for `chat search`.
 

@@ -23,7 +23,7 @@ poppet tasks list
 poppet tasks show <task-id>
 ```
 
-`tasks show` lists each time the task was due, what happened, and the answer. Poppet calls each scheduled time an occurrence, and the commands below use that word.
+`tasks show` lists each time the task was due, what happened, and the answer. Each scheduled time is an occurrence. The commands below use that word.
 
 ## Choose when a task runs
 
@@ -155,7 +155,7 @@ To hold posts overnight, set [quiet hours](configuration.md#quiet-hours). Result
 
 Write the prompt so it only reports when something happens, such as "Tell me only if the page changed." When there is nothing to report, Poppet answers with exactly `NO_REPLY` and posts nothing. The run still counts as complete, and `tasks show` shows `no action`.
 
-An answer that mentions `NO_REPLY` alongside other text is posted as usual. To compare with the previous run, [keep a note](#keep-a-note-between-runs).
+An answer that mentions `NO_REPLY` alongside other text is still posted. To compare with the previous run, [keep a note](#keep-a-note-between-runs).
 
 ### Failure notices
 
@@ -222,7 +222,7 @@ poppet tasks add project-check --in 1h --to discord --approvals wait "Check my p
 
 Poppet posts the approval request to the task's messaging destination. If the task has no destination, it uses an available gateway home conversation, preferring your [home gateway](configuration.md#home-gateway). Without either, a call that needs approval still fails the run. Using a home conversation for approval does not change where results go. Tasks without `--to` still keep their results on your computer.
 
-In the conversation with the request, only you can answer. Use **Approve once** or **Deny**, or reply with `/approve <id>` or `/deny <id>`. You can also answer pending requests in the web chat [Needs you inbox](web-chat.md#approvals-across-conversations) or [from the terminal](commands.md#answer-approvals-from-the-terminal). The approval covers one call. **Always allow**, when offered, also saves a rule for later interactive chats. Scheduled runs never use saved rules automatically. See [approval requests](commands.md#approve-a-command) for how to inspect its details.
+In the session with the request, only you can answer. Use **Approve once** or **Deny**, or reply with `/approve <id>` or `/deny <id>`. You can also answer pending requests in the web chat [Needs you inbox](web-chat.md#approvals-across-conversations) or [from the terminal](commands.md#answer-approvals-from-the-terminal). The approval covers one call. **Always allow**, when offered, also saves a rule for later interactive chats. Scheduled runs never use saved rules on their own. See [approval requests](commands.md#approve-a-command) for how to inspect the details.
 
 To change an existing task's policy:
 
@@ -236,7 +236,7 @@ poppet tasks edit <task-id> --approvals default
 
 While waiting, the occurrence stays `running`, but other tasks can run. The request expires after [`timeouts.approvalSeconds`](configuration.md#timeouts-and-limits), or at the next scheduled time for a repeating task, whichever comes first. An expired request fails the occurrence. If the next scheduled time is already due, Poppet cannot wait.
 
-Pending approvals survive worker restarts until they expire. After you approve, the worker continues the saved run and handles its result as usual. Approval requests are sent even during quiet hours; results still follow quiet hours.
+Pending approvals stay until they expire, including across a worker restart. After you approve, the worker continues the saved run and posts or stores the result the same way as any other run. Poppet still sends approval requests during quiet hours. Results still follow quiet hours.
 
 Use `poppet tasks cancel <task-id>` to cancel a waiting occurrence and its approval request. Check the review and outcome with `poppet tasks show <task-id>`. Waiting does not grant access to extra MCP tools or let a task change memory or other tasks.
 

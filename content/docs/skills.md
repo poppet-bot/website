@@ -98,4 +98,4 @@ steps using existing Poppet tools, pitfalls, and how to verify the result.
 Generalize private project details and omit credentials and unrelated facts.
 ```
 
-Check the draft against what actually happened, and remove account names, paths, and private details. Save it yourself as `skills/<name>/SKILL.md` in your data directory, check it with `poppet skills show <name>`, then try it in a new chat on something harmless.
+Check the draft against what happened, and remove account names, paths, and private details. Save it yourself as `skills/<name>/SKILL.md` in your data directory, check it with `poppet skills show <name>`, then try it in a new chat on something harmless.

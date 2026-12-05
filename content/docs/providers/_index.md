@@ -5,7 +5,7 @@ description = "Choose the model provider Poppet uses, and connect your account."
 
 # Providers
 
-Poppet does not include an AI model. It sends your messages to a model provider that you choose, using your own account. You pay the provider directly, through your plan or credits.
+Poppet does not ship an AI model. It sends your messages to a provider you choose, on your own account. You pay that provider through your plan or credits.
 
 | Provider | How you connect | Good for |
 | -------- | --------------- | -------- |

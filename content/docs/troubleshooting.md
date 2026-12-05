@@ -5,7 +5,7 @@ description = "Fix common problems with setup, providers, scheduled tasks, messa
 
 # Troubleshooting
 
-Start with doctor. It checks your setup without changing anything, and suggests what to fix:
+Start with doctor. It checks your setup without changing anything and reports what to fix:
 
 ```sh
 poppet doctor
