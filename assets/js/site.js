@@ -103,7 +103,74 @@ for (const pvm of document.querySelectorAll("[data-pvm]")) {
   const badgeEl = pvm.querySelector("[data-pvm-badge]");
   const powerBtn = pvm.querySelector("[data-pvm-power]");
 
+  const heroMascot = pvm.querySelector(".hero-mascot");
+  const stageMascot = pvm.querySelector(".pvm-mascot-xl");
+  const mascotCaption = pvm.querySelector(".pvm-mascot-caption");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const clearMascotAnimations = () => {
+    for (const el of [heroMascot, stageMascot, mascotCaption]) {
+      if (!el) continue;
+      for (const anim of el.getAnimations()) anim.cancel();
+    }
+  };
+
+  const flyMascotToStage = () => {
+    if (!heroMascot || !stageMascot || reduceMotion.matches) {
+      pvm.classList.add("is-mascot");
+      pvm.classList.remove("is-mascot-flying");
+      return;
+    }
+
+    const from = heroMascot.getBoundingClientRect();
+    const to = stageMascot.getBoundingClientRect();
+    if (from.width < 1 || to.width < 1) {
+      pvm.classList.add("is-mascot");
+      return;
+    }
+
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    const scale = from.width / to.width;
+
+    clearMascotAnimations();
+    pvm.classList.add("is-mascot", "is-mascot-flying");
+
+    const move = stageMascot.animate(
+      [
+        {
+          transform: `translate(${dx}px, ${dy}px) scale(${scale})`,
+          filter: "drop-shadow(0 0 6px rgb(255 180 138 / 0.3))",
+        },
+        {
+          transform: "translate(0, 0) scale(1)",
+          filter: "drop-shadow(0 0 14px rgb(255 180 138 / 0.4))",
+        },
+      ],
+      { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+    );
+    heroMascot.animate(
+      [{ opacity: 1 }, { opacity: 0 }],
+      { duration: 180, easing: "ease-out", fill: "forwards" }
+    );
+    if (mascotCaption) {
+      mascotCaption.animate(
+        [
+          { opacity: 0, transform: "translateY(8px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 300, delay: 240, easing: "ease-out", fill: "both" }
+      );
+    }
+    move.finished.then(() => pvm.classList.remove("is-mascot-flying")).catch(() => {
+      pvm.classList.remove("is-mascot-flying");
+    });
+  };
+
   const selectInput = (key) => {
+    const wasMascot = pvm.classList.contains("is-mascot");
+    const nowMascot = key === "pet";
+
     for (const button of buttons) {
       button.setAttribute("aria-selected", String(button.dataset.pvmInput === key));
     }
@@ -114,6 +181,14 @@ for (const pvm of document.querySelectorAll("[data-pvm]")) {
         if (titleEl && panel.dataset.title) titleEl.textContent = panel.dataset.title;
         if (badgeEl && panel.dataset.badge) badgeEl.textContent = panel.dataset.badge;
       }
+    }
+
+    if (nowMascot) {
+      if (!wasMascot) flyMascotToStage();
+      else pvm.classList.add("is-mascot");
+    } else {
+      clearMascotAnimations();
+      pvm.classList.remove("is-mascot", "is-mascot-flying");
     }
   };
 
