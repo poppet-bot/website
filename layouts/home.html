@@ -29,8 +29,8 @@
             <div class="pvm-tube-head">
               <div class="pvm-tube-id">
                 <picture>
-                  <source media="(prefers-reduced-motion: reduce)" srcset="{{ "images/poppet-pixel-transparent.png" | relURL }}">
-                  <img class="hero-mascot" src="{{ "images/poppet-pixel-transparent.gif" | relURL }}" width="48" height="48" alt="Pixel-art Poppet with a curled tail, waving from a cream mug.">
+                  <source media="(prefers-reduced-motion: reduce)" srcset="{{ "images/poppet-pixel.png" | relURL }}">
+                  <img class="hero-mascot" src="{{ "images/poppet-pixel.webp" | relURL }}" width="48" height="48" alt="Pixel-art Poppet with a curled tail, waving from a cream mug.">
                 </picture>
                 <div>
                   <div class="pvm-tube-title" data-pvm-title>Input A · Chat and memory</div>
@@ -74,8 +74,8 @@
               <div class="pvm-panel pvm-panel-mascot" data-pvm-panel="pet" data-title="Aux · Studio pet" data-badge="PET" aria-hidden="true">
                 <div class="pvm-mascot-stage">
                   <picture>
-                    <source media="(prefers-reduced-motion: reduce)" srcset="{{ "images/poppet-pixel-transparent.png" | relURL }}">
-                    <img class="pvm-mascot-xl" src="{{ "images/poppet-pixel-transparent.gif" | relURL }}" width="512" height="512" alt="Pixel-art Poppet with a curled tail, waving from a cream mug.">
+                    <source media="(prefers-reduced-motion: reduce)" srcset="{{ "images/poppet-pixel.png" | relURL }}">
+                    <img class="pvm-mascot-xl" src="{{ "images/poppet-pixel.webp" | relURL }}" width="148" height="148" alt="Pixel-art Poppet with a curled tail, waving from a cream mug.">
                   </picture>
                   <p class="pvm-mascot-caption">poppet on set · wave for the camera</p>
                 </div>
@@ -124,7 +124,7 @@
       <li class="feature">
         <h3><a href="{{ .guide | relURL }}">{{ .title }}</a></h3>
         <p>{{ .description }}</p>
-        <div class="feature-sample" aria-hidden="true">
+        <div class="feature-sample">
           <div class="feature-label">{{ .label }}</div>
           {{ with .code }}{{ highlight . "sh" "" }}{{ end }}
           {{ with .thread }}

@@ -5,9 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111827">
     <meta name="color-scheme" content="dark">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     {{ $title := printf "%s · %s" .Title site.Title }}
     {{ if .IsHome }}{{ $title = printf "%s · %s" site.Title .Title }}{{ end }}
     {{ $description := .Description | default site.Params.description }}
@@ -24,8 +22,13 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Pixel-art Poppet, an apricot puppet, waving from a cream mug beside the Poppet wordmark on navy.">
     <meta name="twitter:card" content="summary_large_image">
-    {{ $style := resources.Get "css/site.css" | minify | fingerprint }}
+    {{ $style := resources.Get "css/site.css" | minify }}
+    {{ if .IsHome }}
+    <style>{{ $style.Content | safeCSS }}</style>
+    {{ else }}
+    {{ $style = $style | fingerprint }}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+    {{ end }}
     {{ $script := resources.Get "js/site.js" | minify | fingerprint }}
     <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
   </head>
@@ -65,7 +68,7 @@
       </footer>
     </div>
     {{ if hugo.IsProduction }}
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9f9b4526d9924403ac86bd30acf289e4"}'></script><!-- End Cloudflare Web Analytics -->
+    <!-- Cloudflare Web Analytics --><script type='module' async src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9f9b4526d9924403ac86bd30acf289e4"}'></script><!-- End Cloudflare Web Analytics -->
     {{ end }}
   </body>
 </html>
