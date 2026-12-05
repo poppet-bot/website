@@ -1,7 +1,6 @@
 +++
 title = "Getting started"
 description = "Install Poppet, connect a model provider, and send your first message."
-next = "/docs/chat"
 +++
 
 # Getting started
@@ -134,10 +133,13 @@ If a message fails, see [troubleshooting](troubleshooting.md).
 
 ## Add what you need
 
-You can keep chatting without setting up anything else. When you want more:
+You can keep chatting in the terminal without setting up anything else. When you want more, follow the guides in this order:
 
+- [Providers](providers/_index.md) compares ChatGPT, Gemini, OpenRouter, OpenCode, and OpenCode Go.
+- [Worker](worker.md) keeps Poppet running for web chat, scheduled tasks, and messaging.
+- [Chat](chat.md) and [web chat](web-chat.md) cover conversations in the terminal or a browser.
 - [Memory](memory.md) keeps facts about you between conversations.
 - [Skills](skills.md) let you reuse a procedure in a chat or task.
-- [Scheduled tasks](tasks.md) run a prompt later. They need the [worker](worker.md) running.
-- [Messaging](gateways/_index.md) lets you chat through a gateway, such as Discord, Slack, or Telegram.
+- [Run commands](commands.md) explains how Poppet runs shell commands with your approval.
 - [Read web pages](web.md) you link, or connect [MCP tools](mcp.md) from other services.
+- [Scheduled tasks](tasks.md) run a prompt later, and [messaging](gateways/_index.md) connects Discord, Slack, or Telegram.

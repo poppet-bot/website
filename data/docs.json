@@ -1,38 +1,38 @@
 [
   {
-    "title": "Start here",
-    "summary": "Install Poppet, connect a provider, and send a message.",
+    "title": "Set up",
+    "summary": "Install Poppet, connect a provider, and keep the worker running.",
     "pages": [
       "/docs/getting-started",
-      "/docs/providers"
-    ]
-  },
-  {
-    "title": "Use Poppet",
-    "summary": "Chat, memory, skills, and reviewed commands.",
-    "pages": [
-      "/docs/chat",
-      "/docs/web-chat",
-      "/docs/memory",
-      "/docs/skills",
-      "/docs/commands"
-    ]
-  },
-  {
-    "title": "Schedule work",
-    "summary": "Run prompts later or on a schedule, and keep the worker online.",
-    "pages": [
-      "/docs/tasks",
+      "/docs/providers",
       "/docs/worker"
     ]
   },
   {
-    "title": "Connect services",
-    "summary": "Messaging gateways, web pages, and MCP tools.",
+    "title": "Chat",
+    "summary": "Talk in the terminal or browser, and teach Poppet about you.",
     "pages": [
-      "/docs/gateways",
+      "/docs/chat",
+      "/docs/web-chat",
+      "/docs/memory"
+    ]
+  },
+  {
+    "title": "Extend Poppet",
+    "summary": "Skills, reviewed commands, web pages, and MCP tools.",
+    "pages": [
+      "/docs/skills",
+      "/docs/commands",
       "/docs/web",
       "/docs/mcp"
+    ]
+  },
+  {
+    "title": "Automate",
+    "summary": "Scheduled tasks and messaging gateways.",
+    "pages": [
+      "/docs/tasks",
+      "/docs/gateways"
     ]
   },
   {
