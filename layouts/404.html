@@ -1,15 +1,15 @@
 {{ define "main" }}
 <main class="not-found" id="main" tabindex="-1">
-  <div class="hero not-found-hero">
+  <div class="hero not-found-hero" aria-labelledby="not-found-heading">
     <div class="hero-copy">
-      <p class="hero-kicker">404 · No signal</p>
-      <h1>Nothing on this channel.</h1>
+      <p class="hero-kicker">404</p>
+      <h1 id="not-found-heading">No signal.</h1>
       <div class="intro">
-        <p>Poppet checked the tuner and this page is not here. Head back home or open the docs.</p>
+        <p>That path isn’t on poppet.bot.</p>
       </div>
       <div class="hero-actions">
-        <a class="button" href="{{ site.Home.RelPermalink }}">Back home</a>
-        <a class="button button-secondary" href="{{ "docs/" | relURL }}">Read the docs</a>
+        <a class="button" href="{{ site.Home.RelPermalink }}">Home</a>
+        <a class="button button-secondary" href="{{ "docs/" | relURL }}">Docs</a>
       </div>
     </div>
 
@@ -33,8 +33,8 @@
                       <img class="hero-mascot" src="{{ "images/poppet-pixel-transparent.gif" | relURL }}" width="48" height="48" alt="Pixel-art Poppet with a curled tail, waving from a cream mug.">
                     </picture>
                     <div>
-                      <div class="pvm-osd-code">CH 404 · NO SIGNAL</div>
-                      <div class="pvm-osd-sub">POPPET TEST CARD</div>
+                      <div class="pvm-osd-code">CH 404</div>
+                      <div class="pvm-osd-sub">NO SIGNAL</div>
                     </div>
                   </div>
                 </div>
@@ -42,8 +42,8 @@
                 <div class="pvm-panel pvm-snow-panel" data-pvm-panel="snow" aria-hidden="true">
                   <div class="pvm-osd">
                     <div>
-                      <div class="pvm-osd-code">STATIC · 404 MHz</div>
-                      <div class="pvm-osd-sub">TRY ANOTHER CHANNEL</div>
+                      <div class="pvm-osd-code">STATIC</div>
+                      <div class="pvm-osd-sub">CH 404</div>
                     </div>
                   </div>
                 </div>
@@ -51,20 +51,16 @@
                 <div class="pvm-panel" data-pvm-panel="log" aria-hidden="true">
                   <div class="pvm-tube-head">
                     <div class="pvm-tube-id">
-                      <picture>
-                        <source media="(prefers-reduced-motion: reduce)" srcset="{{ "images/poppet-pixel-transparent.png" | relURL }}">
-                        <img class="hero-mascot" src="{{ "images/poppet-pixel-transparent.gif" | relURL }}" width="48" height="48" alt="">
-                      </picture>
                       <div>
-                        <div class="pvm-tube-title">Tuner · Channel 404</div>
-                        <div class="pvm-tube-sub">Local · Not found</div>
+                        <div class="pvm-tube-title">Tuner · Path lookup</div>
+                        <div class="pvm-tube-sub">Local · 404</div>
                       </div>
                     </div>
-                    <span class="pvm-tube-badge">404</span>
+                    <span class="pvm-tube-badge">LOG</span>
                   </div>
-                  <p><b>You&gt;</b> Find this page</p>
-                  <p class="pvm-trace">↳ router.lookup 404</p>
-                  <p class="pvm-reply">Nothing on poppet.bot matches that path. Try heading back home.</p>
+                  <p><b>$</b> open {{ .RelPermalink }}</p>
+                  <p class="pvm-trace">↳ 404</p>
+                  <p class="pvm-reply">No page at that path.</p>
                 </div>
               </div>
 
