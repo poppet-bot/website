@@ -7,7 +7,7 @@ description = "Save facts across conversations, and tell Poppet about yourself a
 
 Poppet reads three things at the start of every answer:
 
-- **Saved facts.** Short notes, each saved under a name called a key. You or Poppet can save them.
+- **Saved facts.** Short notes under a key. You or Poppet can save them.
 - **Your profile.** A file where you describe yourself.
 - **Poppet's personality.** A file that describes how Poppet writes.
 
@@ -36,9 +36,9 @@ poppet chat send $session_id "Replace answer.style with Explain the reasoning"
 poppet chat send $session_id "Forget the saved fact answer.style"
 ```
 
-Poppet changes memory only when your message asks it to. It does not pick up facts on its own from conversations, web pages, or skills. The change is saved even if the rest of the reply fails, and Poppet uses it from your next message.
+Poppet changes memory only when your message asks it to. It does not pick up facts on its own from sessions, web pages, or skills. Poppet saves the change even if the rest of the reply fails, and uses it from your next message.
 
-Forgetting a fact does not remove it from earlier conversations. Scheduled tasks can read facts but cannot change them.
+Forgetting a fact does not remove it from earlier sessions. Scheduled tasks can read facts but cannot change them.
 
 ## Fact history
 

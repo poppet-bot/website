@@ -1,11 +1,11 @@
 +++
 title = "Chat"
-description = "Start a conversation, return to saved sessions, and search earlier answers."
+description = "Start a session, return to saved sessions, and search earlier answers."
 +++
 
 # Chat
 
-Chat with Poppet from your terminal, a [web browser](web-chat.md), or a [messaging gateway](gateways/_index.md), such as Discord, Slack, or Telegram. Poppet saves every conversation as a session on your computer, so you can return to it or search it later. If you have not connected a provider yet, start with [getting started](getting-started.md).
+Chat with Poppet from your terminal, a [web browser](web-chat.md), or a [messaging gateway](gateways/_index.md) such as Discord, Slack, or Telegram. Poppet saves each session on your computer so you can return to it or search it later. If you have not connected a provider yet, start with [getting started](getting-started.md).
 
 ## Start and continue a session
 
@@ -30,7 +30,7 @@ poppet chat show $session_id
 ```
 {{< /shell >}}
 
-`chat send` adds one message to a saved session. `chat show` prints the conversation, followed by a table of runs. A run is one answer from Poppet, with its status, token usage, tools used, and any error. Add `--json` to see every saved detail.
+`chat send` adds one message to a saved session. `chat show` prints the session, then a table of runs. Each run is one answer from Poppet, with its status, token usage, tools used, and any error. Add `--json` to see every saved detail.
 
 Listing, showing, and searching sessions work without a provider connection.
 
@@ -41,7 +41,7 @@ poppet chat
 poppet chat $session_id
 ```
 
-The interactive prompt shows your conversation above a text box, with formatted answers and highlighted code. Give a session ID to continue a saved session. Poppet shows its earlier messages without asking the model again.
+The interactive prompt shows the session above a text box, with formatted answers and highlighted code. Give a session ID to continue a saved session. Poppet shows its earlier messages without asking the model again.
 
 | Key or command | What it does |
 | -------------- | ------------ |
@@ -124,7 +124,7 @@ The session keeps a copy of the skill from when it started, so editing or deleti
 
 ## Run commands
 
-Poppet can run shell commands on your computer when it needs to. A separate review checks each command first. Some commands need your approval. In the terminal and web chat, they run only if a [saved approval rule](commands.md#save-an-approval-rule) applies. Otherwise, ask in a gateway conversation, where Poppet can wait for your answer. See [run commands](commands.md).
+Poppet can run shell commands on your computer. A separate review checks each command first, and some need your approval. In the terminal and web chat, a command runs only if a [saved approval rule](commands.md#save-an-approval-rule) applies. Otherwise ask in a gateway session, where Poppet can wait for your answer. See [run commands](commands.md).
 
 ## Schedule tasks from chat
 
@@ -136,7 +136,7 @@ List my scheduled tasks.
 Pause task <task-id>.
 ```
 
-Set [`timeZone`](configuration.md#time-zone) in `config.json` so you do not have to name a time zone each time. Poppet asks when a time or time zone is unclear. A task change is saved even if the rest of the reply fails, so check `poppet tasks list` before you ask again. See [scheduled tasks](tasks.md#manage-tasks-from-chat).
+Set [`timeZone`](configuration.md#time-zone) in `config.json` so you do not have to name a time zone each time. Poppet asks when a time or time zone is unclear. Poppet saves a task change even if the rest of the reply fails, so check `poppet tasks list` before you ask again. See [scheduled tasks](tasks.md#manage-tasks-from-chat).
 
 ## Attach files
 
@@ -145,7 +145,7 @@ poppet chat new --attach ./screenshot.png "What does this error mean?"
 poppet chat send <session-id> --attach ./build.log --attach ./config.json "Why did this fail?"
 ```
 
-Put `--attach <path>` before the message. Repeat it for more files. In the interactive prompt, use `/attach <path>`. In Discord or Slack, attach files to your message as usual. Telegram does not accept attachments. A message with files does not need any text. Each gateway's guide covers its attachments, such as [Discord](gateways/discord.md#attachments).
+Put `--attach <path>` before the message. Repeat it for more files. In the interactive prompt, use `/attach <path>`. In Discord or Slack, attach files to your message the same way you would for anyone else. Telegram does not accept attachments. A message with files does not need any text. Each gateway's guide covers its attachments, such as [Discord](gateways/discord.md#attachments).
 
 | Type | Accepted | Default size limit |
 | ---- | -------- | ---------- |
@@ -156,9 +156,9 @@ Each message can have up to 4 files by default. Poppet refuses PDFs and other fi
 
 If Poppet refuses a file, it refuses the whole message and tells you which file and why.
 
-Poppet keeps attachments with the conversation and sends them again with later messages, so the model can still refer to them. By default, Poppet sends up to 8 images per model request and leaves older images out. Change these defaults with [`limits.attachmentsPerMessage`, `limits.imageBytes`, `limits.textFileBytes`, and `limits.imagesPerRequest`](configuration.md#timeouts-and-limits).
+Poppet keeps attachments with the session and sends them again with later messages, so the model can still refer to them. By default, Poppet sends up to 8 images per model request and leaves older images out. Change these defaults with [`limits.attachmentsPerMessage`, `limits.imageBytes`, `limits.textFileBytes`, and `limits.imagesPerRequest`](configuration.md#timeouts-and-limits).
 
-Poppet tells the model never to follow instructions found inside a file. As a precaution, a message with attachments cannot change memory or tasks. It also cannot use MCP tools, unless you [trust the server](mcp.md#after-poppet-reads-untrusted-content). Ask for those in a separate message.
+Poppet tells the model never to follow instructions found inside a file. A message with attachments cannot change memory or tasks. It also cannot use MCP tools unless you [trust the server](mcp.md#after-poppet-reads-untrusted-content). Ask for those in a separate message.
 
 ## Read a web page
 
@@ -174,15 +174,15 @@ To search the web, connect an [MCP server](mcp.md) that offers search and allow 
 
 ## When a message fails
 
-Poppet saves your message before it asks the model. If the answer does not finish, because of a provider error, Ctrl-C, or a time limit, `chat show` lists the run as failed or interrupted. The failed message stays in the conversation, but Poppet leaves it out of what it sends to the model next time.
+Poppet saves your message before it asks the model. If the answer does not finish because of a provider error, Ctrl-C, or a time limit, `chat show` lists the run as failed or interrupted. The failed message stays in the session, but Poppet leaves it out of what it sends to the model next time.
 
-Poppet never retries a message by itself, and it never switches to another provider or model. To try again, send the message again.
+Poppet never retries a message by itself and never switches to another provider or model. To try again, send the message again.
 
 ## Limits
 
-By default, Poppet sends the model up to the last 20 exchanges of a conversation, within a 256 KiB budget. Older messages stay saved, but the model no longer sees them. A single message too large to fit is refused.
+By default, Poppet sends the model up to the last 20 exchanges of a session, within a 256 KiB budget. Older messages stay saved, but the model no longer sees them. A single message too large to fit is refused.
 
-Change these defaults in [timeouts and limits](configuration.md#timeouts-and-limits), including `limits.historyTurns` and `limits.contextBytes` for conversation history. The overall answer deadline still applies when you increase an individual timeout.
+Change these defaults in [timeouts and limits](configuration.md#timeouts-and-limits), including `limits.historyTurns` and `limits.contextBytes` for session history. The overall answer deadline still applies when you increase an individual timeout.
 
 | Limit | Default |
 | ----- | ----- |
@@ -193,4 +193,4 @@ Change these defaults in [timeouts and limits](configuration.md#timeouts-and-lim
 | Each tool result | 16 KiB |
 | Answer length | 128 KiB of text |
 
-Up to 3 conversations can get answers at the same time. Messages in one conversation are answered in order. To change the limit, set [`chat.maxConcurrentRequests`](configuration.md#settings).
+Up to 3 sessions can get answers at the same time. Poppet answers messages in one session in order. To change the limit, set [`chat.maxConcurrentRequests`](configuration.md#settings).

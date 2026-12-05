@@ -64,7 +64,7 @@ Save a model from the list in `config.json`:
 
 ## Your sign-in
 
-Poppet saves your sign-in in the `auth` folder of your data directory, where only you can read it. It renews your sign-in automatically.
+Poppet saves your sign-in in the `auth` folder of your data directory, where only you can read it. It renews the sign-in when it expires.
 
 ## Sign out
 

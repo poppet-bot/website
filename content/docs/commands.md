@@ -27,7 +27,7 @@ The review is a second opinion from a model, and it can be wrong. It reads the c
 
 ## Approve a command
 
-To approve commands in your browser, see [web chat approvals](web-chat.md#approve-an-action). In a [messaging gateway](gateways/_index.md), follow the steps below. When a command needs approval, Poppet shows the command, the folder it runs in, its time limit, and the reason for asking. In Discord, Slack, and Telegram, choose **Approve once** or **Deny**. If **Show details** appears, use it to read the full command and its settings before deciding. Long commands and fields are shortened in the prompt.
+To approve commands in your browser, see [web chat approvals](web-chat.md#approve-an-action). In a [messaging gateway](gateways/_index.md), follow the steps below. When a command needs approval, Poppet shows the command, the folder it runs in, its time limit, and the reason for asking. In Discord, Slack, and Telegram, choose **Approve once** or **Deny**. If **Show details** appears, use it to read the full command and its settings before deciding. Poppet shortens long commands and fields in the prompt.
 
 Poppet removes the buttons and shows the outcome when the request ends. If you have the approval ID, every gateway also accepts these replies:
 
@@ -36,11 +36,11 @@ Poppet removes the buttons and shows the outcome when the request ends. If you h
 /deny <id>
 ```
 
-Only you can answer through the gateway, in the same conversation. You can also [answer from the terminal](#answer-approvals-from-the-terminal). **Approve once** covers that one command and nothing else. Poppet saves your answer before running the command. If it cannot save your approval, the command does not run. A request expires after one hour by default, set with [`timeouts.approvalSeconds`](configuration.md#timeouts-and-limits). You can set the wait to between 10 seconds and 24 hours. An explicit setting keeps its value after an update.
+Only you can answer through the gateway, in the same session. You can also [answer from the terminal](#answer-approvals-from-the-terminal). **Approve once** covers that one command and nothing else. Poppet saves your answer before running the command. If it cannot save your approval, the command does not run. A request expires after one hour by default, set with [`timeouts.approvalSeconds`](configuration.md#timeouts-and-limits). You can set the wait to between 10 seconds and 24 hours. An explicit setting keeps its value after an update.
 
-While Poppet waits, it saves the unfinished answer and frees its place so other conversations can run. Waiting does not use up the answer's time limit. After you approve, Poppet continues when a place is available.
+While Poppet waits, it saves the unfinished answer and frees its place so other sessions can run. Waiting does not use up the answer's time limit. After you approve, Poppet continues when a place is free.
 
-Pending requests survive a worker restart until they expire. When the gateway reconnects, Poppet sends any approval prompt it had not sent. If it saved your approval but had not continued yet, it continues after reconnecting.
+Pending requests stay until they expire, including across a worker restart. When the gateway reconnects, Poppet sends any approval prompt it had not sent. If it saved your approval but had not continued yet, it continues after reconnecting.
 
 Reply with `/cancel` to cancel the waiting answer. Sending a new message in the same session replaces the waiting answer and ends its approval request. Poppet tries to update the old prompt to show the outcome and remove its buttons. An ended approval cannot run the command, even if its button is still visible. A late reply tells you how the request ended. Ask for the operation again if you still need it.
 

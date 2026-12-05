@@ -5,7 +5,7 @@ description = "Check your Poppet setup for problems without changing anything."
 
 # Doctor
 
-`poppet doctor` checks your setup and tells you what to fix. It only looks. It never changes files, contacts your provider, or sends messages.
+`poppet doctor` checks your setup and reports what to fix. It does not change files, contact your provider, or send messages.
 
 ```sh
 poppet doctor

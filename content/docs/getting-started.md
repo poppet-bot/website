@@ -52,15 +52,15 @@ poppet --help
 poppet setup
 ```
 
-Setup asks you to choose a provider, sign in, and pick a model. It can also connect a [messaging gateway](gateways/_index.md), such as Discord, Slack, or Telegram. On macOS, and on Linux with systemd, it offers to start the [worker](worker.md) each time you log in. On other systems it shows the command to run the worker yourself.
+Setup walks you through a provider, sign-in, and model. It can also connect a [messaging gateway](gateways/_index.md) such as Discord, Slack, or Telegram. On macOS, and on Linux with systemd, it offers to start the [worker](worker.md) each time you log in. On other systems it shows the command to run the worker yourself.
 
-Setup shows your current settings, then guides you through numbered steps. After you choose a model, it offers a short test request that uses some of your provider quota. You can skip the test. If it fails, you can keep the model or choose another. If sign-in or the model list fails, you can retry, choose another provider, or quit.
+Setup shows your current settings, then numbered steps. After you choose a model, it offers a short test request that uses some of your provider quota. You can skip the test. If the test fails, keep the model or choose another. If sign-in or the model list fails, retry, pick another provider, or quit.
 
-Choose the gateways you want from one list. Setup checks their tokens and offers the accounts, servers, or channels it can find. You can also type IDs yourself. If a token check fails, you can retry, continue with an unchecked token, or skip that gateway.
+Choose the gateways you want from one list. Setup checks their tokens and offers accounts, servers, or channels it can find. You can also type IDs yourself. If a token check fails, retry, continue with an unchecked token, or skip that gateway.
 
-Before saving, review the provider, model, and gateway changes. You can change your answers or cancel. Sign-ins are saved immediately, even if you cancel. Other choices are saved after you approve the review. If setup stops later, completed saves remain.
+Before saving, review the provider, model, and gateway changes. You can change your answers or cancel. Poppet saves sign-ins at once, even if you cancel. It saves other choices after you approve the review. If setup stops later, completed saves remain.
 
-Setup then offers to install, start, or restart the worker. Restarting can interrupt active answers. It finishes with [doctor](doctor.md) checks and instructions for starting a conversation. A worker that has just started can show as not responding; check again with `poppet doctor`.
+Setup then offers to install, start, or restart the worker. Restarting can interrupt active answers. It finishes with [doctor](doctor.md) checks and how to start a session. A worker that just started can show as not responding. Check again with `poppet doctor`.
 
 ### Change part of your setup
 
@@ -113,7 +113,7 @@ poppet config
 poppet chat new "Help me plan a small TypeScript project"
 ```
 
-Poppet prints a `Session:` line with the conversation's ID, then writes the answer as it arrives. Poppet saves the conversation under that ID. To continue it, copy the ID:
+Poppet prints a `Session:` line with the session ID, then writes the answer as it arrives. It saves the session under that ID. To continue it, copy the ID:
 
 {{< shell >}}
 ```bash
@@ -127,18 +127,18 @@ poppet chat send $session_id "What should I build first?"
 ```
 {{< /shell >}}
 
-For a back-and-forth conversation, run `poppet chat`. Press Enter to send and type `/exit` to leave. See [chat](chat.md#interactive-prompt) for more.
+For a back-and-forth session, run `poppet chat`. Press Enter to send and type `/exit` to leave. See [chat](chat.md#interactive-prompt) for more.
 
 If a message fails, see [troubleshooting](troubleshooting.md).
 
-## Add what you need
+## Next guides
 
-You can keep chatting in the terminal without setting up anything else. When you want more, follow the guides in this order:
+Terminal chat works without anything else. When you need more:
 
 - [Providers](providers/_index.md) compares ChatGPT, Gemini, OpenRouter, OpenCode, and OpenCode Go.
 - [Worker](worker.md) keeps Poppet running for web chat, scheduled tasks, and messaging.
-- [Chat](chat.md) and [web chat](web-chat.md) cover conversations in the terminal or a browser.
-- [Memory](memory.md) keeps facts about you between conversations.
+- [Chat](chat.md) and [web chat](web-chat.md) cover sessions in the terminal or a browser.
+- [Memory](memory.md) keeps facts about you between sessions.
 - [Skills](skills.md) let you reuse a procedure in a chat or task.
 - [Run commands](commands.md) explains how Poppet runs shell commands with your approval.
 - [Read web pages](web.md) you link, or connect [MCP tools](mcp.md) from other services.

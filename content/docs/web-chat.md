@@ -5,7 +5,7 @@ description = "Chat with Poppet from a browser on your computer or phone, and re
 
 # Web chat
 
-Web chat lets you talk to Poppet from a browser on your computer or phone. The [worker](worker.md) runs it, so a reply keeps going if you close the page, and you can come back to it later.
+Web chat lets you talk to Poppet from a browser on your computer or phone. The [worker](worker.md) hosts it, so a reply continues if you close the page, and you can return later.
 
 ## Set up web chat
 
@@ -50,7 +50,7 @@ You sign in to web chat with an access key, which works like a password. Create 
 openssl rand -hex 32
 ```
 
-Poppet stores only a fingerprint of the key, called a SHA-256 hash. Run these commands, paste the key when asked, and copy the 64-character hash it prints into `accessKeyHash`. Your key does not appear on screen or in your shell history.
+Poppet stores only a SHA-256 hash of the key. Run these commands, paste the key when asked, and copy the 64-character hash it prints into `accessKeyHash`. Your key does not appear on screen or in your shell history.
 
 {{< shell >}}
 ```bash {label="bash"}
@@ -174,5 +174,3 @@ Replies show as plain text until the page has loaded its formatting, and stay re
 ## Troubleshooting
 
 If web chat does not start, the worker keeps running tasks and messaging and writes the reason to its log. Run `poppet worker logs` and look for a problem with `web.json`, a missing web build, or a port already in use. Check the origin, the proxy settings, the file permissions, and the access key hash, then restart the worker.
-
-Web chat uses the access key from this guide.

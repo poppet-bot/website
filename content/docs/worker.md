@@ -5,7 +5,7 @@ description = "Keep Poppet running in the background for scheduled tasks, messag
 
 # Worker
 
-The worker is the part of Poppet that keeps running in the background. It runs [scheduled tasks](tasks.md), answers messages from [messaging gateways](gateways/_index.md) such as Discord, Slack, and Telegram, and serves [web chat](web-chat.md). Terminal chat works without it.
+The worker is the background process that runs [scheduled tasks](tasks.md), answers [messaging gateway](gateways/_index.md) chats such as Discord, Slack, and Telegram, and hosts [web chat](web-chat.md). Terminal chat works without it.
 
 You can run the worker in a terminal window, or have it start each time you log in.
 
@@ -38,7 +38,7 @@ poppet worker restart
 
 The worker runs from the folder you installed Poppet in, using your current Bun. If you move either, run `poppet worker uninstall` and then `poppet worker install` again.
 
-The background worker cannot see API keys set in your shell. Save your key with `poppet provider login` before you install. ChatGPT sign-in is saved automatically.
+The background worker cannot see API keys set in your shell. Save your key with `poppet provider login` before you install. Poppet saves ChatGPT sign-in for you.
 
 If you installed the worker with an older version of Poppet, uninstall and install it again once. If you saved settings during the old install, move them into `config.json` first.
 
@@ -98,9 +98,9 @@ Background logs rotate at 5 MiB per file by default. Change this with [`limits.w
 
 ## Simultaneous answers
 
-Poppet answers up to 3 conversations at once, across the terminal, web chat, gateways, and scheduled tasks. Messages in the same conversation are answered in order. Cancelling one conversation does not affect the others.
+Poppet answers up to 3 sessions at once across the terminal, web chat, gateways, and scheduled tasks. It answers messages in one session in order. Cancelling one session does not affect the others.
 
-To change the limit, set [`chat.maxConcurrentRequests`](configuration.md#settings) from 1 to 8 and restart the worker. An answer waiting for your approval frees its place so other conversations can run. After you answer the approval request, Poppet continues when a place is available. The default wait is one hour, set with [`timeouts.approvalSeconds`](configuration.md#timeouts-and-limits). Pending approvals survive a worker restart until they expire. See [approval requests](commands.md#approve-a-command).
+To change the limit, set [`chat.maxConcurrentRequests`](configuration.md#settings) from 1 to 8 and restart the worker. An answer waiting for approval frees its place so other sessions can run. After you approve or deny, Poppet continues when a place is free. The default wait is one hour, set with [`timeouts.approvalSeconds`](configuration.md#timeouts-and-limits). Pending approvals stay until they expire, including across a worker restart. See [approval requests](commands.md#approve-a-command).
 
 ## Sleep and missed tasks
 
