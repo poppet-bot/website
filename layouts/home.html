@@ -1,6 +1,6 @@
 {{ define "main" }}
 <main id="main" tabindex="-1">
-<section class="hero" aria-labelledby="hero-heading">
+<section class="hero" data-boot aria-labelledby="hero-heading">
   <div class="hero-copy">
     <p class="hero-kicker">{{ .Params.status }}</p>
     <h1 id="hero-heading">{{ .Params.heading }}</h1>
@@ -100,7 +100,7 @@
   </div>
 </section>
 
-<div class="rack-stack">
+<div class="rack-stack" data-boot>
 <section class="rack" aria-labelledby="features-heading">
   <div class="rack-face">
     <div class="rack-channel" aria-hidden="true"><i></i>CH-01 · Capabilities</div>
