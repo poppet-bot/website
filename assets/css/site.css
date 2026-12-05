@@ -1340,7 +1340,6 @@ pre { margin: 0; padding: 18px 20px; font-size: 12px; line-height: 1.8; tab-size
 .page-docs { max-width: 1440px; }
 .docs-layout { display: grid; grid-template-columns: 214px minmax(0, 1fr) 200px; align-items: start; gap: 40px; flex: 1; padding: 36px 0 80px; }
 .docs-layout-home { grid-template-columns: 214px minmax(0, 1fr); }
-.docs-sidebar, .docs-toc { position: sticky; top: 32px; max-height: calc(100svh - 64px); overflow-y: auto; }
 .docs-sidebar {
   padding: 14px 12px;
   background: linear-gradient(180deg, #1c2434, #131925);
@@ -1351,6 +1350,11 @@ pre { margin: 0; padding: 18px 20px; font-size: 12px; line-height: 1.8; tab-size
     inset 0 3px 10px rgb(0 0 0 / 0.28);
 }
 .docs-toc {
+  position: sticky;
+  top: 32px;
+  max-height: calc(100svh - 64px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 12px 10px;
   background: rgb(11 16 27 / 0.55);
   border: 1px solid rgb(26 34 51 / 0.9);
