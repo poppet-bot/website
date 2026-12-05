@@ -240,7 +240,7 @@ h1 {
 .pvm-tube {
   position: relative;
   overflow: hidden;
-  min-height: 292px;
+  min-height: 360px;
   padding: 18px 20px;
   border-radius: 18px / 14px;
   background: radial-gradient(ellipse at 50% 42%, #1d2b45 0%, #111a2d 68%, #090e1a 100%);
@@ -338,10 +338,12 @@ h1 {
 .pvm-panels {
   display: grid;
   flex: 1;
+  min-height: 198px;
 }
 .pvm-panel {
   grid-area: 1 / 1;
   min-width: 0;
+  min-height: 198px;
 }
 .pvm-panel[aria-hidden="true"] {
   visibility: hidden;
@@ -356,6 +358,50 @@ h1 {
   text-shadow: 0 0 8px rgb(255 180 138 / 0.4);
 }
 .pvm-reply { color: #c7d1e3; padding-left: 14px; }
+
+.pvm-panel-mascot {
+  display: flex;
+  flex-direction: column;
+}
+.pvm-mascot-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 2px 0;
+}
+.pvm-mascot-stage picture { display: contents; }
+.pvm-mascot-xl {
+  display: block;
+  width: 148px;
+  height: 148px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transform-origin: center center;
+  will-change: transform;
+  filter: drop-shadow(0 0 14px rgb(255 180 138 / 0.4));
+}
+.pvm-mascot-caption {
+  margin: 0;
+  font-size: 11px;
+  color: #8798b8;
+  text-align: center;
+}
+.pvm.is-mascot .hero-mascot {
+  pointer-events: none;
+}
+.pvm.is-mascot:not(.is-mascot-flying) .hero-mascot {
+  opacity: 0;
+}
+.pvm.is-mascot .pvm-tube-head {
+  justify-content: space-between;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pvm-mascot-xl { will-change: auto; }
+}
 
 .pvm-tube-foot {
   margin-top: 16px;
@@ -388,7 +434,7 @@ h1 {
   gap: 12px;
   flex-wrap: wrap;
 }
-.pvm-inputs { display: flex; gap: 6px; }
+.pvm-inputs { display: flex; flex-wrap: wrap; gap: 5px; }
 .pvm-btn, .pvm-pwr {
   appearance: none;
   position: relative;
