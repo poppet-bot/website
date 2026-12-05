@@ -1,6 +1,7 @@
 [
   {
     "title": "Start here",
+    "summary": "Install Poppet, connect a provider, and send a message.",
     "pages": [
       "/docs/getting-started",
       "/docs/providers"
@@ -8,6 +9,7 @@
   },
   {
     "title": "Use Poppet",
+    "summary": "Chat, memory, skills, and reviewed commands.",
     "pages": [
       "/docs/chat",
       "/docs/web-chat",
@@ -18,6 +20,7 @@
   },
   {
     "title": "Schedule work",
+    "summary": "Run prompts later or on a schedule, and keep the worker online.",
     "pages": [
       "/docs/tasks",
       "/docs/worker"
@@ -25,6 +28,7 @@
   },
   {
     "title": "Connect services",
+    "summary": "Messaging gateways, web pages, and MCP tools.",
     "pages": [
       "/docs/gateways",
       "/docs/web",
@@ -33,6 +37,7 @@
   },
   {
     "title": "Reference",
+    "summary": "CLI, config, storage, doctor, and troubleshooting.",
     "pages": [
       "/docs/configuration",
       "/docs/cli",
