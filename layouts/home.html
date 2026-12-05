@@ -100,92 +100,105 @@
   </div>
 </section>
 
-<section class="home-section" aria-labelledby="features-heading">
-  <div class="section-intro">
-    <p class="section-code">What Poppet does</p>
-    <h2 id="features-heading">Chats, memory, and scheduled tasks</h2>
-    <p>Poppet saves your chats locally, remembers facts you give it, and runs prompts on a cron schedule.</p>
-  </div>
-  <ul class="features">
-    {{ range .Params.features }}
-    <li class="feature">
-      <h3><a href="{{ .guide | relURL }}">{{ .title }}</a></h3>
-      <p>{{ .description }}</p>
-      <div class="feature-sample" aria-hidden="true">
-        <div class="feature-label">{{ .label }}</div>
-        {{ with .code }}{{ highlight . "sh" "" }}{{ end }}
-        {{ with .thread }}
-        <div class="thread">
-          {{ range . }}<p class="{{ if eq .who "Poppet" }}from-poppet{{ end }}"><b>{{ .who }}</b>{{ .text }}</p>{{ end }}
-        </div>
-        {{ end }}
-      </div>
-    </li>
-    {{ end }}
-  </ul>
-  <div class="tools">
-    <div class="tools-copy">
-      <h3>Optional tools</h3>
-      <p>Poppet can use these tools during a chat or task. Web pages, shell commands, and MCP servers stay off until you turn them on.</p>
+<div class="rack-stack">
+<section class="rack" aria-labelledby="features-heading">
+  <div class="rack-face">
+    <div class="rack-channel" aria-hidden="true"><i></i>CH-01 · Capabilities</div>
+    <div class="section-intro">
+      <p class="section-code">What Poppet does</p>
+      <h2 id="features-heading">Chats, memory, and scheduled tasks</h2>
+      <p>Poppet saves your chats locally, remembers facts you give it, and runs prompts on a cron schedule.</p>
     </div>
-    <ul class="tool-list">
-      {{ range .Params.tools }}<li><a href="{{ .guide | relURL }}">{{ .title }}</a></li>{{ end }}
-    </ul>
-  </div>
-</section>
-
-<section class="home-section local-section" aria-labelledby="local-heading">
-  <div class="local-copy">
-    <p class="section-code">Storage and providers</p>
-    <h2 id="local-heading">Stored in one folder on your computer</h2>
-    <p>Poppet saves your chats, facts, tasks, and settings in <code>~/.config/poppet</code> by default. Each request goes directly to the provider you connect.</p>
-    <div class="file-tree" aria-hidden="true">
-      <div class="file-tree-root">~/.config/poppet/</div>
-      <ul class="file-tree-list">
-        <li><code>config.json</code><span>settings</span></li>
-        <li><code>store/</code><span>chats, facts, and tasks</span></li>
-        <li><code>skills/</code><span>markdown skills</span></li>
-        <li><code>auth/</code><span>provider sign-ins and keys</span></li>
-      </ul>
-    </div>
-    <a class="text-link" href="{{ "docs/storage/" | relURL }}">What Poppet saves</a>
-  </div>
-  <div class="providers">
-    <h3>Supported providers</h3>
-    <ul class="provider-list">
-      {{ range .Params.providers }}
-      <li>
-        <a href="{{ .guide | relURL }}">{{ .title }}</a>
+    <ul class="features">
+      {{ range .Params.features }}
+      <li class="feature">
+        <h3><a href="{{ .guide | relURL }}">{{ .title }}</a></h3>
         <p>{{ .description }}</p>
+        <div class="feature-sample" aria-hidden="true">
+          <div class="feature-label">{{ .label }}</div>
+          {{ with .code }}{{ highlight . "sh" "" }}{{ end }}
+          {{ with .thread }}
+          <div class="thread">
+            {{ range . }}<p class="{{ if eq .who "Poppet" }}from-poppet{{ end }}"><b>{{ .who }}</b>{{ .text }}</p>{{ end }}
+          </div>
+          {{ end }}
+        </div>
       </li>
       {{ end }}
     </ul>
+    <div class="tools">
+      <div class="tools-copy">
+        <h3>Optional tools</h3>
+        <p>Poppet can use these tools during a chat or task. Web pages, shell commands, and MCP servers stay off until you turn them on.</p>
+      </div>
+      <ul class="tool-list">
+        {{ range .Params.tools }}<li><a href="{{ .guide | relURL }}">{{ .title }}</a></li>{{ end }}
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="home-section setup-section" aria-labelledby="setup-heading">
-  <div class="section-intro">
-    <p class="section-code">Setup</p>
-    <h2 id="setup-heading">Install and start a chat</h2>
-    <p>You need Git, Bun 1.4.4, and an account with a supported provider.</p>
-  </div>
-  <ol class="setup-steps">
-    {{ $steps := slice
-      (dict "title" "Install from source" "text" "Clone the repository, install dependencies with Bun, and link the poppet command." "code" "git clone https://github.com/poppet-bot/poppet.git\ncd poppet\nbun install --frozen-lockfile\nbun link")
-      (dict "title" "Run setup" "text" "Pick a provider, sign in, and choose a default model. You can also connect Discord, Slack, or Telegram here." "code" "poppet setup")
-      (dict "title" "Start a chat" "text" "Open Poppet in your terminal and send a message." "code" "poppet chat")
-    }}
-    {{ range $steps }}
-    <li>
-      <div class="step-copy">
-        <h3>{{ .title }}</h3>
-        <p>{{ .text }}</p>
+<section class="rack rack-local" aria-labelledby="local-heading">
+  <div class="rack-face">
+    <div class="rack-channel" aria-hidden="true"><i></i>CH-02 · Storage</div>
+    <div class="local-section">
+      <div class="local-copy">
+        <p class="section-code">Storage and providers</p>
+        <h2 id="local-heading">Stored in one folder on your computer</h2>
+        <p>Poppet saves your chats, facts, tasks, and settings in <code>~/.config/poppet</code> by default. Each request goes directly to the provider you connect.</p>
+        <div class="file-tree" aria-hidden="true">
+          <div class="file-tree-root">~/.config/poppet/</div>
+          <ul class="file-tree-list">
+            <li><code>config.json</code><span>settings</span></li>
+            <li><code>store/</code><span>chats, facts, and tasks</span></li>
+            <li><code>skills/</code><span>markdown skills</span></li>
+            <li><code>auth/</code><span>provider sign-ins and keys</span></li>
+          </ul>
+        </div>
+        <a class="text-link" href="{{ "docs/storage/" | relURL }}">What Poppet saves</a>
       </div>
-      {{ partial "code-block.html" (dict "lang" "sh" "label" "bash / zsh / fish" "region" (printf "%s commands" .title) "code" (highlight .code "sh" "")) }}
-    </li>
-    {{ end }}
-  </ol>
-  <a class="text-link" href="{{ "docs/getting-started/" | relURL }}">Read the full setup guide</a>
+      <div class="providers">
+        <h3>Supported providers</h3>
+        <ul class="provider-list">
+          {{ range .Params.providers }}
+          <li>
+            <a href="{{ .guide | relURL }}">{{ .title }}</a>
+            <p>{{ .description }}</p>
+          </li>
+          {{ end }}
+        </ul>
+      </div>
+    </div>
+  </div>
 </section>
+
+<section class="rack" aria-labelledby="setup-heading">
+  <div class="rack-face">
+    <div class="rack-channel" aria-hidden="true"><i></i>CH-03 · Setup</div>
+    <div class="section-intro">
+      <p class="section-code">Setup</p>
+      <h2 id="setup-heading">Install and start a chat</h2>
+      <p>You need Git, Bun 1.4.4, and an account with a supported provider.</p>
+    </div>
+    <ol class="setup-steps">
+      {{ $steps := slice
+        (dict "title" "Install from source" "text" "Clone the repository, install dependencies with Bun, and link the poppet command." "code" "git clone https://github.com/poppet-bot/poppet.git\ncd poppet\nbun install --frozen-lockfile\nbun link")
+        (dict "title" "Run setup" "text" "Pick a provider, sign in, and choose a default model. You can also connect Discord, Slack, or Telegram here." "code" "poppet setup")
+        (dict "title" "Start a chat" "text" "Open Poppet in your terminal and send a message." "code" "poppet chat")
+      }}
+      {{ range $steps }}
+      <li>
+        <div class="step-copy">
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+        </div>
+        {{ partial "code-block.html" (dict "lang" "sh" "label" "bash / zsh / fish" "region" (printf "%s commands" .title) "code" (highlight .code "sh" "")) }}
+      </li>
+      {{ end }}
+    </ol>
+    <a class="text-link" href="{{ "docs/getting-started/" | relURL }}">Read the full setup guide</a>
+  </div>
+</section>
+</div>
 </main>
 {{ end }}
