@@ -192,21 +192,48 @@ for (const pvm of document.querySelectorAll("[data-pvm]")) {
     }
   };
 
+  let powerTimer;
+  const powerBusy = () => pvm.classList.contains("is-powering-off") || pvm.classList.contains("is-powering-on");
+
+  const setPowered = (on, { animate = true } = {}) => {
+    clearTimeout(powerTimer);
+    pvm.classList.remove("is-powering-off", "is-powering-on");
+
+    if (!animate || reduceMotion.matches) {
+      pvm.classList.toggle("is-off", !on);
+      if (powerBtn) powerBtn.setAttribute("aria-pressed", String(on));
+      return;
+    }
+
+    if (on) {
+      pvm.classList.remove("is-off");
+      void pvm.offsetWidth;
+      pvm.classList.add("is-powering-on");
+      if (powerBtn) powerBtn.setAttribute("aria-pressed", "true");
+      powerTimer = setTimeout(() => pvm.classList.remove("is-powering-on"), 500);
+      return;
+    }
+
+    pvm.classList.add("is-powering-off");
+    if (powerBtn) powerBtn.setAttribute("aria-pressed", "false");
+    powerTimer = setTimeout(() => {
+      pvm.classList.add("is-off");
+      pvm.classList.remove("is-powering-off");
+    }, 560);
+  };
+
   for (const button of buttons) {
     button.addEventListener("click", () => {
-      if (pvm.classList.contains("is-off")) {
-        pvm.classList.remove("is-off");
-        if (powerBtn) powerBtn.setAttribute("aria-pressed", "true");
-      }
+      if (powerBusy()) return;
+      if (pvm.classList.contains("is-off")) setPowered(true);
       selectInput(button.dataset.pvmInput);
     });
   }
 
   if (powerBtn) {
     powerBtn.addEventListener("click", () => {
-      const turningOff = !pvm.classList.contains("is-off");
-      pvm.classList.toggle("is-off", turningOff);
-      powerBtn.setAttribute("aria-pressed", String(!turningOff));
+      if (powerBusy()) return;
+      setPowered(pvm.classList.contains("is-off"));
     });
   }
 
@@ -214,7 +241,7 @@ for (const pvm of document.querySelectorAll("[data-pvm]")) {
   if (degaussBtn) {
     let degaussTimer;
     degaussBtn.addEventListener("click", () => {
-      if (pvm.classList.contains("is-off")) return;
+      if (pvm.classList.contains("is-off") || powerBusy()) return;
       pvm.classList.remove("is-degaussing");
       void pvm.offsetWidth;
       pvm.classList.add("is-degaussing");
