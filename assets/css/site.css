@@ -391,73 +391,165 @@ h1 {
 .pvm-inputs { display: flex; gap: 6px; }
 .pvm-btn, .pvm-pwr {
   appearance: none;
-  border: 1px solid #485369;
-  border-radius: 2px;
+  position: relative;
+  border: 1px solid #1a1f2a;
+  border-radius: 3px;
   font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 2px 0 #0d1017;
+  color: #8b97ad;
+  background: linear-gradient(180deg, #3a4254 0%, #2a3140 45%, #1e2430 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -2px 0 rgb(0 0 0 / 0.35),
+    0 2px 0 #0a0e14,
+    0 3px 6px rgb(0 0 0 / 0.35);
+  transition: color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, background 120ms ease, transform 70ms ease;
 }
 .pvm-btn {
-  background: #2b3240;
-  padding: 7px 11px;
-  font-size: 10.5px;
-  color: #b4bfd4;
+  padding: 8px 12px 7px;
 }
-.pvm-btn:hover { color: var(--cream); border-color: #6b7994; }
-.pvm-btn[aria-selected="true"] {
-  background: var(--apricot);
-  color: var(--navy);
-  border-color: var(--apricot);
-  font-weight: 600;
-  box-shadow: none;
+.pvm-btn::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 4px;
+  height: 1px;
+  background: rgb(255 255 255 / 0.2);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.pvm-btn:hover {
+  color: var(--cream);
+  border-color: #2a3140;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -2px 0 rgb(0 0 0 / 0.35),
+    0 2px 0 #0a0e14,
+    0 3px 8px rgb(0 0 0 / 0.4);
+}
+.pvm-btn:active {
   transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 -1px 0 rgb(0 0 0 / 0.35),
+    0 1px 0 #0a0e14;
+}
+.pvm-btn[aria-selected="true"] {
+  color: #1a120c;
+  background: linear-gradient(180deg, #ffd2b4 0%, #ffb48a 40%, #e8905c 100%);
+  border-color: #c97a45;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(140 74 38 / 0.35),
+    0 0 12px rgb(255 180 138 / 0.35),
+    0 1px 0 #8c4a26;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.25);
+}
+.pvm-btn[aria-selected="true"]::before {
+  background: rgb(255 255 255 / 0.45);
+}
+.pvm-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 10px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: rgb(140 74 38 / 0.45);
+  border-radius: 1px;
+  pointer-events: none;
 }
 .pvm-right-controls {
   display: flex;
   align-items: center;
   gap: 14px;
 }
-.pvm-knobs { display: flex; gap: 9px; align-items: center; }
+.pvm-knobs { display: flex; gap: 10px; align-items: center; }
 .pvm-knob {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #4d576b, #1c212b);
-  border: 1px solid #5c677d;
+  background: radial-gradient(circle at 32% 28%, #6a758c, #2a3140 55%, #141820 100%);
+  border: 1px solid #6b7994;
   position: relative;
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.5);
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 0.18),
+    inset 0 -2px 3px rgb(0 0 0 / 0.5),
+    0 2px 4px rgb(0 0 0 / 0.55);
   display: block;
+}
+.pvm-knob::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid rgb(0 0 0 / 0.35);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
 }
 .pvm-knob::after {
   content: "";
   position: absolute;
-  top: 3px;
+  top: 4px;
   left: 50%;
   width: 2px;
-  height: 6px;
-  background: var(--apricot);
-  transform: translateX(-50%) rotate(24deg);
+  height: 7px;
+  background: linear-gradient(180deg, var(--apricot), #c96a3a);
+  transform: translateX(-50%) rotate(28deg);
+  border-radius: 1px;
+  box-shadow: 0 0 4px rgb(255 180 138 / 0.4);
 }
-.pvm-knob-b::after { transform: translateX(-50%) rotate(-32deg); }
+.pvm-knob-b::after { transform: translateX(-50%) rotate(-36deg); }
 
 .pvm-pwr {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: #242a37;
-  padding: 7px 10px;
-  font-size: 10px;
+  gap: 7px;
+  padding: 8px 11px 7px;
   color: var(--cream);
 }
+.pvm-pwr::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 4px;
+  height: 1px;
+  background: rgb(255 255 255 / 0.2);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.pvm-pwr:hover {
+  color: var(--cream);
+  border-color: #2a3140;
+}
+.pvm-pwr:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 -1px 0 rgb(0 0 0 / 0.35),
+    0 1px 0 #0a0e14;
+}
 .pvm-pwr i {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #47c96b;
-  box-shadow: 0 0 6px rgb(71 201 107 / 0.8);
+  background: radial-gradient(circle at 35% 30%, #7dff9c, #2faf55);
+  box-shadow: 0 0 8px rgb(71 201 107 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.4);
   display: inline-block;
 }
-.pvm.is-off .pvm-pwr i { background: #5a6375; box-shadow: none; }
+.pvm.is-off .pvm-pwr i {
+  background: #5a6375;
+  box-shadow: none;
+}
+.pvm.is-off .pvm-pwr {
+  color: #8b97ad;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
