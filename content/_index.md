@@ -2,7 +2,7 @@
 title = "Your own little AI assistant"
 heading = "Your own little AI assistant."
 status = "In early development"
-note = "Runs from source with Bun 1.4.4. Poppet is in early development, so commands and storage formats may change."
+note = "Commands and storage formats may change while Poppet is in early development."
 
 [[features]]
 title = "Saved chats"
