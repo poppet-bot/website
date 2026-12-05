@@ -41,8 +41,27 @@
       </header>
       {{ block "main" . }}{{ end }}
       <footer class="site-footer">
-        <span class="footer-mark"><img src="{{ "images/poppet.svg" | relURL }}" width="704" height="620" alt="">poppet.bot</span>
-        <span>A personal project by <a href="https://tomb.io/">Tom Bell</a></span>
+        <div class="footer-brand">
+          <img src="{{ "images/poppet.svg" | relURL }}" width="704" height="620" alt="">
+          <div>
+            <div class="footer-id">poppet.bot</div>
+            <div class="footer-credit">A personal project by <a href="https://tomb.io/">Tom Bell</a></div>
+          </div>
+        </div>
+        <nav class="footer-ports" aria-label="Site connections">
+          <a class="port" href="{{ "docs/" | relURL }}"{{ if eq .Section "docs" }} aria-current="true"{{ end }}>
+            <span class="jack" aria-hidden="true"></span>
+            <span class="port-label">Docs</span>
+          </a>
+          <a class="port" href="{{ site.Params.githubURL }}">
+            <span class="jack" aria-hidden="true"></span>
+            <span class="port-label">GitHub</span>
+          </a>
+          <span class="port is-live" title="In early development">
+            <span class="jack" aria-hidden="true"></span>
+            <span class="port-label">Status</span>
+          </span>
+        </nav>
       </footer>
     </div>
     {{ if hugo.IsProduction }}
