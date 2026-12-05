@@ -2,7 +2,7 @@
 <main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-heading">
   <div class="hero-copy">
-    <p class="hero-kicker">Poppet · Local AI assistant · {{ .Params.status }}</p>
+    <p class="hero-kicker">{{ .Params.status }}</p>
     <h1 id="hero-heading">{{ .Params.heading }}</h1>
     <div class="intro">{{ .Content }}</div>
     <dl class="hero-spec">
@@ -105,9 +105,7 @@
   <div class="rack-face">
     <div class="rack-channel" aria-hidden="true"><i></i>CH-01 · Capabilities</div>
     <div class="section-intro">
-      <p class="section-code">What Poppet does</p>
       <h2 id="features-heading">Chats, memory, and scheduled tasks</h2>
-      <p>Poppet saves your chats locally, remembers facts you give it, and runs prompts on a cron schedule.</p>
     </div>
     <ul class="features">
       {{ range .Params.features }}
@@ -129,7 +127,7 @@
     <div class="tools">
       <div class="tools-copy">
         <h3>Optional tools</h3>
-        <p>Poppet can use these tools during a chat or task. Web pages, shell commands, and MCP servers stay off until you turn them on.</p>
+        <p>Off by default until you turn them on.</p>
       </div>
       <ul class="tool-list">
         {{ range .Params.tools }}<li><a href="{{ .guide | relURL }}">{{ .title }}</a></li>{{ end }}
@@ -143,9 +141,8 @@
     <div class="rack-channel" aria-hidden="true"><i></i>CH-02 · Storage</div>
     <div class="local-section">
       <div class="local-copy">
-        <p class="section-code">Storage and providers</p>
         <h2 id="local-heading">Stored in one folder on your computer</h2>
-        <p>Poppet saves your chats, facts, tasks, and settings in <code>~/.config/poppet</code> by default. Each request goes directly to the provider you connect.</p>
+        <p>Chats, facts, tasks, and settings live in <code>~/.config/poppet</code>. Requests go straight to the provider you connect.</p>
         <div class="file-tree" aria-hidden="true">
           <div class="file-tree-root">~/.config/poppet/</div>
           <ul class="file-tree-list">
@@ -176,9 +173,8 @@
   <div class="rack-face">
     <div class="rack-channel" aria-hidden="true"><i></i>CH-03 · Setup</div>
     <div class="section-intro">
-      <p class="section-code">Setup</p>
       <h2 id="setup-heading">Install and start a chat</h2>
-      <p>You need Git, Bun 1.4.4, and an account with a supported provider.</p>
+      <p>Needs Git, Bun 1.4.4, and a supported provider account.</p>
     </div>
     <ol class="setup-steps">
       {{ $steps := slice
