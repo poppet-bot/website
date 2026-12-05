@@ -5,6 +5,7 @@
 {{ $groupTitle := "" }}
 {{ $prev := false }}
 {{ $next := false }}
+{{ $isDocsHome := and .IsSection (eq .CurrentSection .FirstSection) }}
 {{ $order := partial "docs-order.html" . }}
 {{ range $i, $entry := $order }}
   {{ if eq $entry.page $ }}
@@ -17,28 +18,49 @@
     {{ end }}
   {{ end }}
 {{ end }}
-<main class="docs-layout" id="main" tabindex="-1">
+<main class="docs-layout{{ if $isDocsHome }} docs-layout-home{{ end }}" id="main" tabindex="-1">
   <aside class="docs-sidebar">{{ partial "docs-nav.html" . }}</aside>
   <div class="docs-body">
     <details class="docs-mobile-nav">
       <summary>Browse the docs</summary>
       {{ partial "docs-nav.html" . }}
     </details>
-    {{ if $hasToc }}
+    {{ if and $hasToc (not $isDocsHome) }}
     <details class="docs-mobile-toc">
       <summary>On this page</summary>
       {{ $toc | safeHTML }}
     </details>
     {{ end }}
-    <article class="prose" aria-label="{{ .Title }}">
-      {{ with $groupTitle }}<p class="doc-eyebrow">{{ . }}</p>{{ end }}
-      {{ .Content }}
+    <article class="prose{{ if $isDocsHome }} docs-index{{ end }}" aria-label="{{ .Title }}">
+      {{ if $isDocsHome }}
+        {{ .Content }}
+        <div class="docs-bays">
+          {{ range hugo.Data.docs }}
+          <section class="docs-bay">
+            <h2 class="docs-bay-title">{{ .title }}</h2>
+            {{ with .summary }}<p class="docs-bay-summary">{{ . }}</p>{{ end }}
+            <ul class="docs-bay-links">
+              {{ range .pages }}
+                {{ with site.GetPage . }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+                {{ else }}
+                  {{ errorf "Missing docs bay page %s" . }}
+                {{ end }}
+              {{ end }}
+            </ul>
+          </section>
+          {{ end }}
+        </div>
+      {{ else }}
+        {{ with $groupTitle }}<p class="doc-eyebrow">{{ . }}</p>{{ end }}
+        {{ .Content }}
+      {{ end }}
     </article>
     {{ with .Params.next }}
       {{ $next = site.GetPage . }}
       {{ if not $next }}{{ errorf "Missing next guide %s" . }}{{ end }}
     {{ end }}
-    {{ if or $prev $next }}
+    {{ if and (or $prev $next) (not $isDocsHome) }}
     <nav class="doc-pager" aria-label="Pagination">
       {{ with $prev }}
       <a class="doc-pager-link doc-pager-prev" href="{{ .RelPermalink }}">
@@ -58,7 +80,7 @@
       <span>In early development</span>
     </footer>
   </div>
-  {{ if $hasToc }}
+  {{ if and $hasToc (not $isDocsHome) }}
   <aside class="docs-toc" aria-label="On this page">
     <p class="nav-group">On this page</p>
     {{ $toc | safeHTML }}

@@ -67,10 +67,13 @@ showShell(savedShell || "bash");
 
 // Highlight the current section in the desktop "On this page" table of contents.
 const tocLinks = [...document.querySelectorAll(".docs-toc .table-of-contents a[href^='#']")];
-if (tocLinks.length > 0 && "IntersectionObserver" in window) {
+if (tocLinks.length > 0) {
   const linkById = new Map(tocLinks.map((link) => [decodeURIComponent(link.getAttribute("href").slice(1)), link]));
   const headings = [...linkById.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  let activeId = "";
   const setActive = (id) => {
+    if (id === activeId) return;
+    activeId = id;
     for (const [key, link] of linkById) {
       if (key === id) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -78,20 +81,36 @@ if (tocLinks.length > 0 && "IntersectionObserver" in window) {
   };
 
   if (headings.length > 0) {
-    setActive(headings[0].id);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) {
-          setActive(visible[0].target.id);
-        } else {
-          const passed = headings.filter((h) => h.getBoundingClientRect().top <= 120);
-          if (passed.length > 0) setActive(passed[passed.length - 1].id);
-        }
-      },
-      { rootMargin: "-16px 0px -70% 0px", threshold: 0 }
-    );
-    for (const heading of headings) observer.observe(heading);
+    const marker = 120;
+    const updateActive = () => {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      // At (or past) the page end, always prefer the last heading — short final
+      // sections never reach the usual marker line under IntersectionObserver.
+      if (scrollBottom >= docHeight - 4) {
+        setActive(headings[headings.length - 1].id);
+        return;
+      }
+      let current = headings[0].id;
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= marker) current = heading.id;
+        else break;
+      }
+      setActive(current);
+    };
+
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        updateActive();
+      });
+    };
+
+    updateActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
   }
 }
 
