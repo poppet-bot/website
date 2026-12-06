@@ -1,7 +1,6 @@
 +++
 title = "Your own little AI assistant"
 heading = "Your own little AI assistant."
-status = "In early development"
 note = "Commands and storage formats may change while Poppet is in early development."
 
 [[features]]
