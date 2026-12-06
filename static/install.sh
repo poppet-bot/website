@@ -189,6 +189,16 @@ resolve_tag() {
   fi
 
   case "$tag" in
+    v[0-9]*.[0-9]*.[0-9]*-*)
+      base_ver="${tag%%-*}"
+      pre_ver="${tag#*-}"
+      case "$base_ver" in
+        *[!v0-9.]*|*..*) die "Invalid release tag: $tag" ;;
+      esac
+      case "$pre_ver" in
+        ""|*/*|*..*|*[!0-9A-Za-z.-]*) die "Invalid release tag: $tag" ;;
+      esac
+      ;;
     v[0-9]*.[0-9]*.[0-9]*)
       case "$tag" in
         */*|*..*|*[!v0-9.]*) die "Invalid release tag: $tag" ;;
