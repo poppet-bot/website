@@ -2,14 +2,12 @@
 {{- /* The table of contents starts at level 2, so the page's h1 alone does not need one. */ -}}
 {{ $hasToc := false }}
 {{ range .Fragments.HeadingsMap }}{{ if ge .Level 2 }}{{ $hasToc = true }}{{ end }}{{ end }}
-{{ $groupTitle := "" }}
 {{ $prev := false }}
 {{ $next := false }}
 {{ $isDocsHome := and .IsSection (eq .CurrentSection .FirstSection) }}
 {{ $order := partial "docs-order.html" . }}
 {{ range $i, $entry := $order }}
   {{ if eq $entry.page $ }}
-    {{ $groupTitle = $entry.group }}
     {{ if gt $i 0 }}
       {{ $prev = (index $order (sub $i 1)).page }}
     {{ end }}
@@ -52,7 +50,6 @@
           {{ end }}
         </div>
       {{ else }}
-        {{ with $groupTitle }}<p class="doc-eyebrow">{{ . }}</p>{{ end }}
         {{ .Content }}
       {{ end }}
     </article>
