@@ -85,8 +85,8 @@ if (tocLinks.length > 0) {
     const updateActive = () => {
       const scrollBottom = window.scrollY + window.innerHeight;
       const docHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-      // At (or past) the page end, always prefer the last heading — short final
-      // sections never reach the usual marker line under IntersectionObserver.
+      // At (or past) the page end, always prefer the last heading so short final
+      // sections still highlight even when they never reach the marker line.
       if (scrollBottom >= docHeight - 4) {
         setActive(headings[headings.length - 1].id);
         return;

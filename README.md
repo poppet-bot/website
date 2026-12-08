@@ -10,8 +10,7 @@ The Open Graph image is `static/images/poppet-social-wide.png`, a 1200 × 630 ca
 sized for link previews. Its source is `assets/images/poppet-social-wide.svg`: the
 still pixel mascot embedded at 14 px
 per art pixel with `image-rendering: pixelated`, beside the Avenir Next Heavy
-wordmark and Avenir Next Bold domain converted to outlines. The site's font stack
-starts with Avenir Next, so the card matches its headings on Apple devices. It is
+wordmark and Avenir Next Bold domain converted to outlines. It is
 the same image as `poppet-social-card-wide.png` in the Poppet brand repository.
 Export the SVG at 1200 × 630 in a browser when updating the PNG, so the pixels
 stay sharp:
