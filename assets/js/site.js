@@ -214,11 +214,11 @@ for (const pvm of document.querySelectorAll("[data-pvm]")) {
   let powerTimer;
   const powerBusy = () => pvm.classList.contains("is-powering-off") || pvm.classList.contains("is-powering-on");
 
-  const setPowered = (on, { animate = true } = {}) => {
+  const setPowered = (on) => {
     clearTimeout(powerTimer);
     pvm.classList.remove("is-powering-off", "is-powering-on");
 
-    if (!animate || reduceMotion.matches) {
+    if (reduceMotion.matches) {
       pvm.classList.toggle("is-off", !on);
       if (powerBtn) powerBtn.setAttribute("aria-pressed", String(on));
       return;
