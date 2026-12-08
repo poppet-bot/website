@@ -40,8 +40,6 @@
   color-scheme: dark;
   --navy: #111827;
   --well: #0b101b;
-  --chassis: #242a36;
-  --chassis-dark: #191e28;
   --apricot: #ffb48a;
   --tally: #ff7a45;
   --cream: #f4ead8;
@@ -49,7 +47,6 @@
   --line: #28344a;
   --line-strong: #3e4d69;
   --panel: #161f30;
-  --panel-hover: #1c273d;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   font-family: var(--font-sans);
@@ -569,9 +566,6 @@ h1 {
 }
 .pvm.is-mascot:not(.is-mascot-flying) .hero-mascot {
   opacity: 0;
-}
-.pvm.is-mascot .pvm-tube-head {
-  justify-content: space-between;
 }
 @media (prefers-reduced-motion: reduce) {
   .pvm-mascot-xl { will-change: auto; }
