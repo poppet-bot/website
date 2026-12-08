@@ -53,10 +53,6 @@
         {{ .Content }}
       {{ end }}
     </article>
-    {{ with .Params.next }}
-      {{ $next = site.GetPage . }}
-      {{ if not $next }}{{ errorf "Missing next guide %s" . }}{{ end }}
-    {{ end }}
     {{ if and (or $prev $next) (not $isDocsHome) }}
     <nav class="doc-pager" aria-label="Pagination">
       {{ with $prev }}
