@@ -29,7 +29,7 @@
       {{ $toc | safeHTML }}
     </details>
     {{ end }}
-    <article class="prose{{ if $isDocsHome }} docs-index{{ end }}" aria-label="{{ .Title }}">
+    <article class="prose" aria-label="{{ .Title }}">
       {{ if $isDocsHome }}
         {{ .Content }}
         <div class="docs-bays">
@@ -56,7 +56,7 @@
     {{ if and (or $prev $next) (not $isDocsHome) }}
     <nav class="doc-pager" aria-label="Pagination">
       {{ with $prev }}
-      <a class="doc-pager-link doc-pager-prev" href="{{ .RelPermalink }}">
+      <a class="doc-pager-link" href="{{ .RelPermalink }}">
         <span class="doc-pager-label">Previous</span>
         <span class="doc-pager-title">{{ .Title }}</span>
       </a>
