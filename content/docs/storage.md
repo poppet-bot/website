@@ -16,6 +16,7 @@ skills/           your skills
 auth/             provider and MCP sign-ins and keys
 channels/         messaging gateway tokens, and Telegram's settings
 store/            conversations, facts, and tasks
+updates/          saved previous binary and database snapshot for rollback
 logs/             the worker's log
 ```
 
@@ -76,7 +77,9 @@ To restore a backup, stop the worker, then copy the backup back to the data dire
 
 Poppet updates its database the first time it runs after you update Poppet. Updating never deletes your data.
 
-Poppet refuses to open a database made by a newer version of Poppet. If you go back to an older version, restore a backup from that version, or set `POPPET_DATA_DIR` to a new folder.
+When you update a standalone binary with [`poppet update`](getting-started.md#5-update-and-roll-back), Poppet saves the previous binary and a database snapshot under `updates/previous/` before swapping executables.
+
+Poppet refuses to open a database made by a newer version of Poppet. If you roll back with `poppet update rollback` after a newer version migrated the database, pass `--restore-store` to copy the newer database aside and restore the pre-update snapshot. Otherwise, restore a backup from the older version, or set `POPPET_DATA_DIR` to a new folder.
 
 ## Interrupted answers
 

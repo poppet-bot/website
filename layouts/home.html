@@ -33,7 +33,7 @@
                 </picture>
                 <div>
                   <div class="pvm-tube-title" data-pvm-title>Input A · Chat and memory</div>
-                  <div class="pvm-tube-sub">Local · Bun 1.4.4</div>
+                  <div class="pvm-tube-sub">Local · macOS &amp; Linux</div>
                 </div>
               </div>
               <span class="pvm-tube-badge" data-pvm-badge>IN-A</span>
@@ -63,10 +63,10 @@
                 <p class="pvm-reply">└─ <b>auth/</b> · provider sign-ins and keys</p>
               </div>
 
-              <div class="pvm-panel" data-pvm-panel="setup" data-title="Init · Install from source" data-badge="INIT" aria-hidden="true">
-                <p><b>$</b> git clone https://github.com/poppet-bot/poppet.git</p>
-                <p><b>$</b> cd poppet &amp;&amp; bun install --frozen-lockfile</p>
-                <p><b>$</b> bun link &amp;&amp; poppet setup</p>
+              <div class="pvm-panel" data-pvm-panel="setup" data-title="Init · Install Poppet" data-badge="INIT" aria-hidden="true">
+                <p><b>$</b> curl -fsSL https://poppet.bot/install.sh | sh</p>
+                <p class="pvm-trace">Installed poppet to ~/.local/bin/poppet</p>
+                <p><b>$</b> poppet setup</p>
                 <p><b>$</b> poppet chat</p>
               </div>
 
@@ -185,12 +185,12 @@
     <div class="rack-channel" aria-hidden="true"><i></i>CH-03 · Setup</div>
     <div class="section-intro">
       <h2 id="setup-heading">Install and start a chat</h2>
-      <p>Needs Git, Bun 1.4.4, and a supported provider account.</p>
+      <p>Runs on Apple Silicon macOS and Linux. Needs a supported provider account.</p>
     </div>
     <ol class="setup-steps">
       {{ $steps := slice
-        (dict "title" "Install from source" "text" "Clone the repository, install dependencies with Bun, and link the poppet command." "code" "git clone https://github.com/poppet-bot/poppet.git\ncd poppet\nbun install --frozen-lockfile\nbun link")
-        (dict "title" "Run setup" "text" "Pick a provider, sign in, and choose a default model. You can also connect Discord, Slack, or Telegram here." "code" "poppet setup")
+        (dict "title" "Install Poppet" "text" "Download the latest release binary into ~/.local/bin and verify its checksum. No Bun installation needed." "code" "curl -fsSL https://poppet.bot/install.sh | sh")
+        (dict "title" "Run setup" "text" "Pick a provider, sign in, and choose a default model. Connect messaging gateways or the background worker later when you need them." "code" "poppet setup")
         (dict "title" "Start a chat" "text" "Open Poppet in your terminal and send a message." "code" "poppet chat")
       }}
       {{ range $steps }}

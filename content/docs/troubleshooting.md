@@ -16,12 +16,14 @@ If you report a problem, include the full error message. See [doctor](doctor.md)
 ## Poppet will not start
 
 ```sh
-bun --version
+poppet --version
 poppet --help
 poppet config
 ```
 
-Make sure you have Bun 1.4.4. In the folder where you installed Poppet, run `bun install --frozen-lockfile` again.
+If you installed a standalone binary and your terminal cannot find `poppet`, make sure `~/.local/bin` (or the folder you passed to `--dir`) is in your `PATH`. On Alpine/musl Linux, make sure `libgcc` and `libstdc++` are installed (`apk add libgcc libstdc++`).
+
+If you run Poppet from a source checkout, make sure you have Bun 1.4.5 (`bun --version`) and run `bun install --frozen-lockfile` again in the checkout folder.
 
 If `poppet config` shows an error, it names the setting at fault. Common causes are a missing comma or quote in `config.json`, a misspelled setting, or a value of the wrong kind. See [configuration](configuration.md).
 
