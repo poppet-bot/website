@@ -11,7 +11,7 @@ Web chat lets you talk to Poppet from a browser on your computer or phone. The [
 
 [Set up Poppet](getting-started.md) and connect a provider first. New web conversations use the `provider` and `model` in `config.json`.
 
-From the folder where you installed Poppet, build the web app:
+Standalone Poppet binaries already include the built web app. If you run Poppet from a source checkout, build the web app from your checkout folder first:
 
 ```sh
 bun install
@@ -84,7 +84,7 @@ poppet worker run
 
 The worker prints the web chat address when it is ready. Open that address and enter your access key.
 
-After you update Poppet, run `bun run build:web` again and restart the worker.
+Standalone binaries include updated web assets automatically when you run `poppet update`. From a source checkout, run `bun run build:web` again after updating Poppet and restart the worker.
 
 ## Use web chat from another device
 
@@ -106,6 +106,20 @@ If your proxy sets the `X-Forwarded-For` header, add `"trustProxy": true` to `we
 Anyone with your access key can read and use all of your conversations and approve actions requested in web chat, gateways, and scheduled tasks, so keep it private.
 
 You stay signed in for 12 hours, until you sign out, or until the worker restarts. To sign out every browser at once, create a new access key, put its hash in `web.json`, and restart the worker.
+
+## API tokens
+
+Native apps, scripts, and other integrations can call Poppet's versioned HTTP API (`/api/v1`) with a named bearer token instead of the web access key:
+
+```sh
+poppet api token create my-app
+poppet api token list
+poppet api token revoke my-app
+```
+
+`api token create` prints the new token once. Poppet stores only its SHA-256 hash. Clients send `Authorization: Bearer <token>` on every request, and revoking a token immediately rejects new requests and closes any open event stream using it. Approvals decided with a token are recorded with the token's name.
+
+API clients can also upload image and text attachments through `/api/v1/uploads` and reference them on a submission. The web chat browser interface does not have an attachment picker yet.
 
 ## Find a conversation
 

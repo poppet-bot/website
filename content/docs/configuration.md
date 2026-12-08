@@ -54,6 +54,8 @@ Keep passwords, API keys, and tokens out of `config.json`. Poppet saves those in
 | `applicationName` | `Poppet` | The name ChatGPT shows for Poppet when you first sign in |
 | `homeGateway` | None | Preferred gateway for approval prompts from tasks without a destination. See [home gateway](#home-gateway). |
 | `gatewayPackages` | `[]` | Extra messaging integrations to load |
+| `commandReview.provider` | `model` | `model` or `jev`. Selects how Bash commands are reviewed. See [choose a command reviewer](commands.md#choose-a-command-reviewer). |
+| `commandReview.jev.model` | `jev-latest` | Jev model ID or alias used when `commandReview.provider` is `jev` |
 
 Telegram has no setting in `config.json`. Setup saves its IDs with its token. See [Telegram](gateways/telegram.md).
 
@@ -110,6 +112,10 @@ Run `poppet config` to check the file and see every resolved value. Restart the 
 | `timeouts.gatewayRetrySeconds` | 30 | 1 to 3600 | Wait before a messaging adapter reconnects after a failure |
 | `timeouts.gatewayRestartMaxSeconds` | 300 | 1 to 3600 | Longest wait between messaging adapter restarts |
 | `timeouts.telegramPollSeconds` | 30 | 1 to 50 | Telegram long-poll duration |
+| `timeouts.webUploadSeconds` | 60 | 1 to 3600 | HTTP API attachment upload body deadline |
+| `timeouts.updateRequestSeconds` | 30 | 5 to 300 | GitHub release lookup during `poppet update` |
+| `timeouts.updateDownloadSeconds` | 180 | 10 to 1800 | Release archive download during `poppet update` |
+| `timeouts.updateVerifySeconds` | 10 | 2 to 120 | Smoke-test check of a downloaded binary before swapping |
 
 | Field | Default | Range | Purpose |
 | -------------------------------- | ------- | -------------- | ---------------------------------------------------------------- |
@@ -207,6 +213,7 @@ To use a key without saving it, set one of these environment variables. It takes
 | `POPPET_OPENROUTER_API_KEY` | OpenRouter |
 | `POPPET_OPENCODE_API_KEY` | OpenCode |
 | `POPPET_OPENCODE_GO_API_KEY` | OpenCode Go |
+| `POPPET_JEV_API_KEY` | Jev (Bash command reviewer; save locally with `poppet review jev login`) |
 
 If the variable is set but empty or wrong, Poppet reports an error rather than using the saved key. The background worker cannot see variables from your shell, so save the key with `provider login` for scheduled tasks and messaging.
 

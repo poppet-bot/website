@@ -7,9 +7,10 @@ description = "Every Poppet command, with links to the guide for each one."
 
 This page lists every `poppet` command. Words in angle brackets, such as `<task-id>`, are placeholders for your own values. Put quotes around messages and values that contain spaces.
 
-For help with any command, add `--help`:
+For help with any command, add `--help`. Run `poppet --version` to see the installed release version (`0.0.0-dev` in a source checkout):
 
 ```sh
+poppet --version
 poppet --help
 poppet tasks add --help
 ```
@@ -37,7 +38,7 @@ poppet memory set --json project "Poppet"
 
 ## Tab completion
 
-Poppet can complete commands and options when you press Tab. It does not complete session IDs or skill names. Set it up once for your shell, and again after you update Poppet:
+Poppet can complete commands and options when you press Tab. It does not complete session IDs or skill names at the shell prompt, though interactive `poppet chat` completes `/`, `/attach `, `/queue `, and `$skill` inside the prompt. Set shell completion up once for your shell, and again after you update Poppet:
 
 {{< shell >}}
 ```bash {label="bash"}
@@ -62,15 +63,34 @@ poppet --completions fish > ~/.config/fish/completions/poppet.fish
 
 | Command | What it does |
 | ------- | ------------ |
-| `setup` | Choose a provider and model, connect a gateway, and start the worker |
-| `setup provider` | Change the provider and model, then offer worker setup |
-| `setup gateways` | Change messaging gateways, then offer worker setup |
-| `setup worker` | Set up only the background worker |
+| `setup` | Choose a provider and model, or revisit gateways and the worker once configured |
+| `setup provider` | Change the provider and model |
+| `setup gateways` | Connect or remove messaging gateways |
+| `setup worker` | Set up or restart the background worker |
 | `config` | Show your settings and where Poppet found them |
 | `doctor` | Check your setup for problems |
 | `store status` | Show where your data is, and how many conversations it holds |
 
-`setup` needs an interactive terminal. It shows your current settings and lets you choose which parts to change. You review provider and gateway changes before saving. Sign-ins are saved immediately. Cancelling before you save keeps those sign-ins; stopping later keeps any completed saves. See [getting started](getting-started.md#2-run-setup) and [doctor](doctor.md).
+`setup` needs an interactive terminal. On a fresh setup it connects a provider and model for terminal chat; once a model is saved, it lets you revisit the provider, gateways, or background worker. You review changes before saving. Sign-ins are saved immediately. Cancelling before you save keeps those sign-ins; stopping later keeps any completed saves. See [getting started](getting-started.md#2-run-setup) and [doctor](doctor.md).
+
+## Updates and rollback
+
+| Command | What it does |
+| ------- | ------------ |
+| `update` | Update a standalone Poppet binary to the latest stable release |
+| `update --check` | Check for a newer release and show rollback availability |
+| `update rollback` | Revert to the previously installed binary |
+
+| Option | Used with | What it does |
+| ------ | --------- | ------------ |
+| `--check` | `update` | Check without installing |
+| `--version <tag>` | `update` | Install a specific release (for example `v0.1.0`) |
+| `--pre` | `update` | Include prerelease versions (`vX.Y.Z-*`) |
+| `--no-restart` | `update`, `rollback` | Do not stop or restart the background worker |
+| `--restore-store` | `rollback` | Restore the pre-update database snapshot when a newer version migrated the store |
+| `--json` | `update`, `rollback` | Print the result as JSON |
+
+Self-update and rollback require a standalone binary. Source checkouts support `poppet update --check`. See [update and roll back](getting-started.md#5-update-and-roll-back).
 
 ## Providers
 
@@ -126,6 +146,33 @@ Put options before the message. See [chat](chat.md).
 The list shows each approval's ID, kind, conversation, expiry time, and summary. All approval commands accept `--json`. Copy an ID from the list to answer a request from web chat, a gateway conversation, or a scheduled task. Expired or already answered requests cannot be answered again.
 
 See [answer approvals from the terminal](commands.md#answer-approvals-from-the-terminal) and [saved approval rules](commands.md#save-an-approval-rule).
+
+## Command review
+
+| Command | What it does |
+| ------- | ------------ |
+| `review status` | Show Bash command review settings and Jev status |
+| `review use <model\|jev>` | Choose the chat model or Jev to review Bash commands |
+| `review jev login` | Save a Jev API key with hidden input |
+| `review jev status` | Show whether a Jev API key is configured |
+| `review jev logout` | Remove the saved Jev API key |
+
+| Option | Used with | What it does |
+| ------ | --------- | ------------ |
+| `--model <name>` | `review use jev` | Choose a Jev model ID or alias (defaults to `jev-latest`) |
+| `--json` | `review status`, `review jev status` | Print the result as JSON |
+
+Restart the worker after running `review use`. See [choose a command reviewer](commands.md#choose-a-command-reviewer).
+
+## HTTP API tokens
+
+| Command | What it does |
+| ------- | ------------ |
+| `api token`, `api token list` | List named API tokens and when they were last used |
+| `api token create <name>` | Create a named token for the HTTP API and print it once |
+| `api token revoke <name>` | Revoke a named token so its next request is refused |
+
+All `api token` commands accept `--json`. See [API tokens](web-chat.md#api-tokens).
 
 ## Memory
 

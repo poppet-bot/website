@@ -45,15 +45,24 @@ The interactive prompt shows the session above a text box, with formatted answer
 
 | Key or command | What it does |
 | -------------- | ------------ |
-| Enter | Send the message |
+| Enter | Complete a partial suggestion, or send the message |
 | Shift+Enter | Start a new line, in terminals that support it |
-| Up and Down | Recall messages you sent since opening the prompt |
+| Tab | Insert the selected completion |
+| Esc | Dismiss the completion menu |
+| Up and Down | Select a completion, or recall messages you sent since opening the prompt |
 | Page Up and Page Down | Scroll the conversation |
-| `/attach <path>` | Attach a file to your next message |
+| `/attach <path>` | Attach a file to your next message, with path completion |
+| `/approve` | Approve a pending command or MCP action once and continue |
+| `/approve-always` | Approve a pending action and save a reusable rule when supported |
+| `/deny` | Deny a pending action |
 | `/queue remove <number>` | Remove a waiting message |
 | `/queue retry` | After a failure, send the failed message again and continue |
 | `/queue resume` | After a failure, skip the failed message and continue |
 | `/exit`, Ctrl-C, or Ctrl-D in an empty text box | Leave the prompt |
+
+Type `/` at the start of a message to list chat commands. After `/attach `, Poppet lists files and directories for relative paths, absolute paths, and `~/`; completing a directory drills into it, and completing a file readies it to attach. After `/queue `, Poppet suggests the actions that apply to your current queue. Type `$` in a message to complete local skill names, including manual-only skills.
+
+When a shell command or reviewed MCP action needs your approval, the interactive prompt pauses the reply and shows an approval panel instead of failing. Answer with `/approve`, `/approve-always`, or `/deny` to resume the run in the same session. Queued messages wait until you decide. If you leave while an approval is pending, reopening the session with `poppet chat <session-id>` shows the request again until it expires.
 
 You can keep typing and sending while an answer is still arriving. Poppet queues your messages and answers them in order. If one fails, the queue pauses until you choose `/queue retry` or `/queue resume`. Messages still waiting when you leave are discarded.
 
@@ -124,7 +133,7 @@ The session keeps a copy of the skill from when it started, so editing or deleti
 
 ## Run commands
 
-Poppet can run shell commands on your computer. A separate review checks each command first, and some need your approval. In the terminal and web chat, a command runs only if a [saved approval rule](commands.md#save-an-approval-rule) applies. Otherwise ask in a gateway session, where Poppet can wait for your answer. See [run commands](commands.md).
+Poppet can run shell commands on your computer. A separate review checks each command first, and some need your approval. In the interactive prompt (`poppet chat`), web chat, or a gateway session, Poppet pauses and waits for your decision. In one-shot terminal commands (`chat new` and `chat send`), a command that needs approval runs only if a [saved approval rule](commands.md#save-an-approval-rule) applies. See [run commands](commands.md).
 
 ## Schedule tasks from chat
 

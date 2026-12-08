@@ -11,19 +11,40 @@ Commands run as your user account. They can read, change, and delete anything yo
 
 ## How review works
 
-Before each command, Poppet sends a separate request to your current model, asking whether the command matches what you asked for. The review sees only the command and your message, or the task's prompt for a scheduled task. Each review uses a little of your provider quota.
+Before each command, Poppet reviews it before running anything. By default, Poppet sends a separate request to your current chat model, asking whether the command matches what you asked for. You can also switch to [Jev](#choose-a-command-reviewer), a dedicated command reviewer. The review sees only the command, working directory, timeout, and your message (or the task's prompt for a scheduled task).
 
 The review gives one of three answers:
 
 - **Allow.** The command runs once, exactly as reviewed.
-- **Needs approval.** You must approve the command first. In a [messaging gateway](gateways/_index.md), Poppet asks you in the thread. In [web chat](web-chat.md#approve-an-action), Poppet shows an approval request in the conversation. In the terminal, the command does not run unless a [saved approval rule](#save-an-approval-rule) applies. A scheduled task fails unless you enable [waiting for approval](tasks.md#wait-for-approval).
+- **Needs approval.** You must approve the command first. In interactive terminal chat (`poppet chat`), [web chat](web-chat.md#approve-an-action), and [messaging gateways](gateways/_index.md), Poppet pauses and asks you in the session. In one-shot terminal commands (`chat new` and `chat send`), the command does not run unless a [saved approval rule](#save-an-approval-rule) applies. A scheduled task fails unless you enable [waiting for approval](tasks.md#wait-for-approval).
 - **Deny.** The command does not run, and Poppet stops answering.
 
 If the review fails or times out, the command does not run.
 
-Poppet saves the review decision and reason before running the command. To see them, run `poppet chat show <session-id>` or `poppet tasks show <task-id>` and look under **Reviewed calls**. If the review failed, its decision is `unavailable`. Any saved approval or denial appears there too, with the command's outcome.
+Poppet saves the review decision, reviewer name, and reason before running the command. To see them, run `poppet chat show <session-id>` or `poppet tasks show <task-id>` and look under **Reviewed calls**. If the review failed, its decision is `unavailable`. Any saved approval or denial appears there too, with the command's outcome.
 
-The review is a second opinion from a model, and it can be wrong. It reads the command, but not the contents of any script the command runs. Only use Poppet on an account where you would be comfortable running these commands yourself.
+The review is a second opinion, and it can be wrong. It reads the command, but not the contents of any script the command runs. Only use Poppet on an account where you would be comfortable running these commands yourself.
+
+## Choose a command reviewer
+
+By default, `commandReview.provider` is `model`, which uses the chat's active model (using a little of your provider quota per review). You can opt in to **Jev** (TypeSafe AI's System One reviewer) for Bash commands instead:
+
+```sh
+poppet review jev login
+poppet review use jev
+poppet worker restart
+```
+
+`poppet review jev login` saves your Jev API key in protected storage (`auth/jev.json`). You can also set `POPPET_JEV_API_KEY` in the environment to override the saved key. Use `--model <name>` with `poppet review use jev` to choose a specific Jev model ID or alias (the default is `jev-latest`).
+
+```sh
+poppet review status
+poppet review jev status
+poppet review use model
+poppet review jev logout
+```
+
+Changing the reviewer with `poppet review use` takes effect after `poppet worker restart`. Key changes from `poppet review jev login` or `logout` apply on the next command review. If Jev is selected and fails or has no key configured, Poppet stops without running the command and never falls back to the chat model. `poppet doctor` checks local Jev credentials when Jev is selected.
 
 ## Approve a command
 
@@ -46,7 +67,7 @@ Reply with `/cancel` to cancel the waiting answer. Sending a new message in the 
 
 In Slack, the buttons need **Interactivity & Shortcuts** turned on in your [Slack app settings](gateways/slack.md#create-the-app). A reply with `/approve <id>` works without it if you have the approval ID.
 
-In terminal chat, a command that needs approval does not run unless a saved approval rule applies. Ask for the same thing in web chat or a gateway to approve it there.
+In interactive terminal chat (`poppet chat`), Poppet pauses and shows an approval panel where you can reply with `/approve`, `/approve-always`, or `/deny`. Leaving the prompt keeps the request waiting until it expires, and reopening `poppet chat <session-id>` shows it again. In one-shot terminal commands (`chat new` and `chat send`), a command that needs approval does not run unless a saved approval rule applies.
 
 [Reviewed MCP actions](mcp.md#review-an-action) use the same buttons and replies.
 
@@ -64,7 +85,7 @@ poppet approvals deny <id>
 
 Copy the approval ID from the list. `poppet approvals` also lists pending requests. The list shows the action summary, conversation, and expiry time. Use `--json` for the full result, including the run ID and creation time.
 
-Approval without `--always` allows that one action. Denial stops it. An expired, cancelled, or already answered request cannot be approved again. These commands answer saved requests; they do not let terminal chat pause for approval.
+Approval without `--always` allows that one action. Denial stops it. An expired, cancelled, or already answered request cannot be approved again. These commands answer any pending request from interactive terminal chat, web chat, gateways, or scheduled tasks.
 
 ## Save an approval rule
 

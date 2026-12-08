@@ -20,6 +20,7 @@ Doctor groups its results under Needs attention, Could not check, Passed, and Sk
 | Installation | Whether your data directory exists |
 | Configuration | Whether `config.json` is valid |
 | Provider sign-in | Whether you are signed in to your provider, or have an API key set |
+| Command review | When `commandReview.provider` is `jev`, whether `POPPET_JEV_API_KEY` or a saved Jev key is present (without contacting Jev) |
 | Background service | Whether the worker is installed to start at login |
 | Worker connection | Whether the worker is running and responding |
 | Worker configuration | Whether the worker is using different settings from `config.json`, so it needs a restart |
