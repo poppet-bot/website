@@ -36,7 +36,7 @@ The worker reads `config.json` when it starts, so save your provider and model f
 poppet worker restart
 ```
 
-The worker runs from the folder you installed Poppet in, using your current Bun. If you move either, run `poppet worker uninstall` and then `poppet worker install` again.
+A standalone install launches the `poppet` executable directly; a source install launches from your checkout folder using your current Bun. If you move the executable, checkout, or Bun—or switch between a source checkout and a standalone binary—run `poppet worker uninstall` and then `poppet worker install` again.
 
 The background worker cannot see API keys set in your shell. Save your key with `poppet provider login` before you install. Poppet saves ChatGPT sign-in for you.
 
@@ -67,7 +67,7 @@ poppet worker status
 poppet worker logs
 ```
 
-`worker status` shows whether the worker is installed and running, what it is working on, how many tasks are waiting, when the next one is due, and any paused providers. It also shows whether each gateway is connected. It works for a worker in a terminal too.
+`worker status` shows whether the worker is installed and running, what it is working on, how many tasks are waiting, when the next one is due, and any paused providers. It lists only the provider you configured and any providers used by saved tasks, skipping the built-in default until you choose it. It also shows whether each gateway is connected, and works for a worker in a terminal too.
 
 `worker logs` shows the end of the worker's log, `logs/worker.log` in your data directory. The log records when tasks start and finish, connection problems, and errors. It does not include your messages or Poppet's answers, unless you turn on [reasoning logs](configuration.md#reasoning-and-timing-logs).
 
@@ -92,7 +92,7 @@ poppet chat
 
 Ctrl-C cancels your own answer and leaves the worker running.
 
-After you update Poppet, run `poppet worker restart` so the worker uses the new version.
+When you update a standalone binary with `poppet update`, Poppet restarts an active background worker automatically (unless you pass `--no-restart`). After updating a source checkout or replacing the binary manually, run `poppet worker restart` so the worker uses the new version.
 
 Background logs rotate at 5 MiB per file by default. Change this with [`limits.workerLogBytes`](configuration.md#timeouts-and-limits) and restart the worker.
 

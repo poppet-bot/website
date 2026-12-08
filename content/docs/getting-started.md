@@ -5,13 +5,49 @@ description = "Install Poppet, connect a model provider, and send your first mes
 
 # Getting started
 
-You install Poppet from its source code. You need Git, Bun 1.4.4, and an account with one of the supported providers.
+You can install Poppet as a standalone binary on Apple Silicon macOS or Linux, or run it from source with Git and Bun 1.4.5. You also need an account with one of the supported providers.
 
 Every message you send uses your provider account's quota. If you already pay for ChatGPT, start with ChatGPT. It needs no API key. Gemini, OpenRouter, OpenCode, and OpenCode Go use an API key instead. See [providers](providers/_index.md) to compare them.
 
 ## 1. Install Poppet
 
-Install Git and Bun 1.4.4, then download Poppet:
+Run the installer to download the latest release binary for your platform:
+
+```sh
+curl -fsSL https://poppet.bot/install.sh | sh
+```
+
+The installer detects your platform, downloads the matching archive from GitHub Releases, verifies its SHA-256 checksum against `SHA256SUMS`, and installs `poppet` to `~/.local/bin/poppet`. Standalone binaries are published for Apple Silicon macOS (`darwin-arm64`), Linux x64 (`linux-x64-glibc`), and Linux arm64 (`linux-arm64-glibc` and `linux-arm64-musl`). On Alpine/musl, install `libgcc` and `libstdc++` (`apk add libgcc libstdc++`).
+
+To install a specific release or choose a different folder, pass options to the script or set `POPPET_VERSION` and `POPPET_INSTALL_DIR`:
+
+```sh
+curl -fsSL https://poppet.bot/install.sh | sh -s -- --version v0.1.0 --dir "$HOME/bin"
+```
+
+If your terminal says it cannot find `poppet`, add `~/.local/bin` to your `PATH`:
+
+{{< shell >}}
+```bash
+# Add this line to ~/.zshrc or ~/.bashrc, then open a new terminal
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+```fish
+fish_add_path ~/.local/bin
+```
+{{< /shell >}}
+
+Check that the command works:
+
+```sh
+poppet --version
+poppet --help
+```
+
+### Install from source
+
+If you want to build from source or use a platform without a prebuilt binary, install Git and Bun 1.4.5, then clone Poppet:
 
 ```sh
 git clone https://github.com/poppet-bot/poppet.git
@@ -27,7 +63,7 @@ bun install --frozen-lockfile
 bun link
 ```
 
-If your terminal then says it cannot find `poppet`, add Bun's command folder to your `PATH`:
+If your terminal cannot find `poppet`, add Bun's command folder to your `PATH`:
 
 {{< shell >}}
 ```bash
@@ -40,11 +76,7 @@ fish_add_path (bun pm bin -g)
 ```
 {{< /shell >}}
 
-The `poppet` command runs from the folder you downloaded, so leave that folder where it is. Check that the command works:
-
-```sh
-poppet --help
-```
+The linked `poppet` command runs from the folder you downloaded, so leave that folder where it is.
 
 ## 2. Run setup
 
@@ -52,19 +84,15 @@ poppet --help
 poppet setup
 ```
 
-Setup walks you through a provider, sign-in, and model. It can also connect a [messaging gateway](gateways/_index.md) such as Discord, Slack, or Telegram. On macOS, and on Linux with systemd, it offers to start the [worker](worker.md) each time you log in. On other systems it shows the command to run the worker yourself.
+On a fresh setup, `poppet setup` walks you through choosing a provider, signing in, and picking a default model so you can start chatting in your terminal right away. [Messaging gateways](gateways/_index.md) and the [background worker](worker.md) are optional for terminal chat.
 
 Setup shows your current settings, then numbered steps. After you choose a model, it offers a short test request that uses some of your provider quota. You can skip the test. If the test fails, keep the model or choose another. If sign-in or the model list fails, retry, pick another provider, or quit.
 
-Choose the gateways you want from one list. Setup checks their tokens and offers accounts, servers, or channels it can find. You can also type IDs yourself. If a token check fails, retry, continue with an unchecked token, or skip that gateway.
+Before saving, review your pending changes. You can change your answers or cancel. Poppet saves sign-ins at once, even if you cancel. It saves other choices after you approve the review. If setup stops later, completed saves remain.
 
-Before saving, review the provider, model, and gateway changes. You can change your answers or cancel. Poppet saves sign-ins at once, even if you cancel. It saves other choices after you approve the review. If setup stops later, completed saves remain.
+### Add gateways or the background worker
 
-Setup then offers to install, start, or restart the worker. Restarting can interrupt active answers. It finishes with [doctor](doctor.md) checks and how to start a session. A worker that just started can show as not responding. Check again with `poppet doctor`.
-
-### Change part of your setup
-
-When you run setup again after saving a provider, you can choose what to change or keep everything. You can also go straight to one part:
+Once you have a model saved, running `poppet setup` again lets you revisit your provider and model, connect messaging gateways, set up the background worker, run every step, or keep your current setup. You can also go straight to one part:
 
 ```sh
 poppet setup provider
@@ -72,9 +100,13 @@ poppet setup gateways
 poppet setup worker
 ```
 
-Provider and gateway setup both finish with the worker step. Unselected configured gateways stay connected unless you confirm removal of their settings and tokens. If setup cannot read a gateway's saved settings, it marks them unreadable and lets you replace or remove them.
+In gateway setup, choose the gateways you want from one list. Setup checks their tokens and offers accounts, servers, or channels it can find, or lets you type IDs yourself. If a token check fails, retry, continue with an unchecked token, or skip that gateway. Unselected configured gateways stay connected unless you confirm removal of their settings and tokens. If setup cannot read a gateway's saved settings, it marks them unreadable and lets you replace or remove them.
 
 When two or more gateways remain configured, setup asks which [home gateway](configuration.md#home-gateway) should receive approval prompts for tasks without a destination. It also lets you keep a saved home gateway from an external package.
+
+On macOS, and on Linux with systemd, `poppet setup worker` offers to install, start, or restart the [worker](worker.md) each time you log in. Restarting can interrupt active answers. On other systems it shows the foreground command `poppet worker run`. Run `poppet setup worker` after provider or gateway changes if you want to restart an existing worker with the new settings.
+
+After the worker step or choosing to keep the current setup, setup finishes with [doctor](doctor.md) checks. A worker that just started can show as not responding for a moment. Check again with `poppet doctor`.
 
 Setup needs an interactive terminal. If you would rather edit the settings yourself, follow step 3 instead.
 
@@ -130,6 +162,29 @@ poppet chat send $session_id "What should I build first?"
 For a back-and-forth session, run `poppet chat`. Press Enter to send and type `/exit` to leave. See [chat](chat.md#interactive-prompt) for more.
 
 If a message fails, see [troubleshooting](troubleshooting.md).
+
+## 5. Update and roll back
+
+Standalone binaries can update themselves from GitHub Releases:
+
+```sh
+poppet update --check
+poppet update
+```
+
+`poppet update --check` compares your installed version with the latest release for your platform and shows whether a rollback snapshot is saved. `poppet update` installs the latest stable release (`vX.Y.Z`). Pass `--pre` to include prereleases (`vX.Y.Z-*`), or `--version <tag>` to install a specific release. Installs already running a prerelease follow prereleases until a newer stable release arrives.
+
+Before replacing the executable, Poppet verifies the archive against `SHA256SUMS`, runs a `--version` smoke check on the new binary, saves your previous binary and a database snapshot under `~/.config/poppet/updates/previous/`, and stops an active background worker unless you pass `--no-restart`. After swapping the binary, it restarts the worker and checks that it starts cleanly. If startup fails, Poppet automatically restores the previous binary (and the database snapshot if migrations ran) and restarts the worker.
+
+To revert manually to the previously installed version:
+
+```sh
+poppet update rollback
+```
+
+If no database migrations ran after the update, rollback leaves your live data untouched. If a newer version migrated the database forward, rollback refuses until you pass `--restore-store`, which copies the newer database aside before restoring the pre-update snapshot.
+
+Source checkouts linked with `bun link` can run `poppet update --check`, but self-update and rollback require a standalone binary.
 
 ## Next guides
 
