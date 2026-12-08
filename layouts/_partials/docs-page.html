@@ -6,13 +6,13 @@
 {{ $next := false }}
 {{ $isDocsHome := and .IsSection (eq .CurrentSection .FirstSection) }}
 {{ $order := partial "docs-order.html" . }}
-{{ range $i, $entry := $order }}
-  {{ if eq $entry.page $ }}
+{{ range $i, $page := $order }}
+  {{ if eq $page $ }}
     {{ if gt $i 0 }}
-      {{ $prev = (index $order (sub $i 1)).page }}
+      {{ $prev = index $order (sub $i 1) }}
     {{ end }}
     {{ if lt (add $i 1) (len $order) }}
-      {{ $next = (index $order (add $i 1)).page }}
+      {{ $next = index $order (add $i 1) }}
     {{ end }}
   {{ end }}
 {{ end }}
