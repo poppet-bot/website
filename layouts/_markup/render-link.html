@@ -3,7 +3,6 @@
 {{- if and (not $url.IsAbs) (strings.HasSuffix $url.Path ".md") -}}
   {{- $path := path.Clean (path.Join .Page.File.Dir $url.Path) -}}
   {{- $page := site.GetPage $path -}}
-  {{- if eq $path "docs/index.md" -}}{{- $page = site.GetPage "/docs" -}}{{- end -}}
   {{- with $page -}}
     {{- $href = .RelPermalink -}}
   {{- else -}}
