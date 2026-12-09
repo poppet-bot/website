@@ -35,7 +35,7 @@ poppet worker run
 
 If the worker starts at login, run `poppet worker restart` instead.
 
-Poppet saves the IDs in the `discord` section of `config.json`, and the token in a protected file. To turn Discord off, remove the `discord` section and restart the worker. To change settings without `poppet setup`, see [the command line reference](../cli.md#messaging).
+Poppet saves the IDs in the `discord` section of `config.json`, and the token in a protected file. The token can come from [1Password](../secrets.md#gateway-tokens) instead. To turn Discord off, remove the `discord` section and restart the worker. To change settings without `poppet setup`, see [the command line reference](../cli.md#messaging).
 
 ## Start a conversation
 

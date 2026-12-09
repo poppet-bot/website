@@ -13,7 +13,7 @@ web.json          web chat settings, if you use web chat
 profile.md        your profile, which you write
 soul.md           Poppet's personality, which you write
 skills/           your skills
-auth/             provider and MCP sign-ins and keys
+auth/             provider and MCP sign-ins and keys, and the 1Password token
 channels/         messaging gateway tokens, and Telegram's settings
 store/            conversations, facts, and tasks
 updates/          saved previous binary and database snapshot for rollback

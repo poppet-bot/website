@@ -92,10 +92,11 @@ Before saving, review your pending changes. You can change your answers or cance
 
 ### Add gateways or the background worker
 
-Once you have a model saved, running `poppet setup` again lets you revisit your provider and model, connect messaging gateways, set up the background worker, run every step, or keep your current setup. You can also go straight to one part:
+Once you have a model saved, running `poppet setup` again lets you revisit your provider and model, change only the model, connect messaging gateways, set up the background worker, run every step, or keep your current setup. You can also go straight to one part:
 
 ```sh
 poppet setup provider
+poppet setup model
 poppet setup gateways
 poppet setup worker
 ```

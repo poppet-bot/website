@@ -37,9 +37,10 @@
   },
   {
     "title": "Reference",
-    "summary": "CLI, config, storage, doctor, and troubleshooting.",
+    "summary": "CLI, config, secrets, storage, doctor, and troubleshooting.",
     "pages": [
       "/docs/configuration",
+      "/docs/secrets",
       "/docs/cli",
       "/docs/storage",
       "/docs/doctor",

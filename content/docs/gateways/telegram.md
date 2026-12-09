@@ -56,7 +56,7 @@ set --erase telegram_token
 
 Scheduled results go to the chat itself. To send them to a forum topic instead, add `--home-conversation-id <chat-id>:<topic-id>`.
 
-Poppet saves your Telegram settings and token in `channels/telegram.json` in your [data directory](../configuration.md#data-directory), where only your user account can read them. Telegram has no settings in `config.json`.
+Poppet saves your Telegram settings and token in `channels/telegram.json` in your [data directory](../configuration.md#data-directory), where only your user account can read them. Telegram has no settings in `config.json`. The token can come from [1Password](../secrets.md#gateway-tokens), but the file must stay for the other settings.
 
 Start the worker, or restart it if it is already running:
 

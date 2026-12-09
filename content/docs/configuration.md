@@ -31,7 +31,7 @@ poppet worker restart
 
 New chats and tasks use the new settings. Existing chats and tasks keep the provider and model they started with.
 
-Keep passwords, API keys, and tokens out of `config.json`. Poppet saves those in separate protected files.
+Keep passwords, API keys, and tokens out of `config.json`. Poppet saves those in separate protected files, or reads them from [1Password](secrets.md).
 
 ## Settings
 
@@ -54,8 +54,10 @@ Keep passwords, API keys, and tokens out of `config.json`. Poppet saves those in
 | `applicationName` | `Poppet` | The name ChatGPT shows for Poppet when you first sign in |
 | `homeGateway` | None | Preferred gateway for approval prompts from tasks without a destination. See [home gateway](#home-gateway). |
 | `gatewayPackages` | `[]` | Extra messaging integrations to load |
-| `commandReview.provider` | `model` | `model` or `jev`. Selects how Bash commands are reviewed. See [choose a command reviewer](commands.md#choose-a-command-reviewer). |
+| `commandReview.provider` | `model` | `model`, `jev`, or `gemini`. Selects how Bash commands are reviewed. See [choose a command reviewer](commands.md#choose-a-command-reviewer). |
 | `commandReview.jev.model` | `jev-latest` | Jev model ID or alias used when `commandReview.provider` is `jev` |
+| `commandReview.gemini.model` | `gemini-decision-1` | Gemini decision model used when `commandReview.provider` is `gemini` |
+| `secrets` | None | Read keys and tokens from a 1Password Environment. See [secrets](secrets.md). |
 
 Telegram has no setting in `config.json`. Setup saves its IDs with its token. See [Telegram](gateways/telegram.md).
 
@@ -116,6 +118,8 @@ Run `poppet config` to check the file and see every resolved value. Restart the 
 | `timeouts.updateRequestSeconds` | 30 | 5 to 300 | GitHub release lookup during `poppet update` |
 | `timeouts.updateDownloadSeconds` | 180 | 10 to 1800 | Release archive download during `poppet update` |
 | `timeouts.updateVerifySeconds` | 10 | 2 to 120 | Smoke-test check of a downloaded binary before swapping |
+| `timeouts.secretsReadSeconds` | 15 | 1 to 300 | Reading the 1Password Environment |
+| `timeouts.secretsCacheSeconds` | 300 | 0 to 86400 | How long read secrets are reused; 0 reads every time |
 
 | Field | Default | Range | Purpose |
 | -------------------------------- | ------- | -------------- | ---------------------------------------------------------------- |
@@ -214,8 +218,9 @@ To use a key without saving it, set one of these environment variables. It takes
 | `POPPET_OPENCODE_API_KEY` | OpenCode |
 | `POPPET_OPENCODE_GO_API_KEY` | OpenCode Go |
 | `POPPET_JEV_API_KEY` | Jev (Bash command reviewer; save locally with `poppet review jev login`) |
+| `POPPET_OP_SERVICE_ACCOUNT_TOKEN` | 1Password service account token for [secrets](secrets.md) |
 
-If the variable is set but empty or wrong, Poppet reports an error rather than using the saved key. The background worker cannot see variables from your shell, so save the key with `provider login` for scheduled tasks and messaging.
+If the variable is set but empty or wrong, Poppet reports an error rather than using the saved key. The background worker cannot see variables from your shell, so save the key with `provider login` for scheduled tasks and messaging. You can also keep keys in [1Password](secrets.md#api-keys).
 
 `poppet provider logout` deletes the saved key. It does not cancel the key with the provider. Do that on the provider's website.
 
