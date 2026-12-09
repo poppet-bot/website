@@ -87,9 +87,9 @@ Never put passwords or API keys in `config.json` or in the command. Instead, add
 }
 ```
 
-`{ "credential": "reference-token" }` reads the secret from `auth/reference-token.json` in your data directory. That file must be readable only by you. `{ "env": "NAME" }` passes on a variable from your shell instead, but the background worker cannot see your shell's variables, so use a credential file for it.
+`{ "credential": "reference-token" }` reads the secret from `auth/reference-token.json` in your data directory. That file must be readable only by you. `{ "env": "NAME" }` passes on a variable from your shell instead, but the background worker cannot see your shell's variables, so use a credential file for it. `{ "secret": "NAME" }` reads `NAME` from your [1Password Environment](secrets.md), and `NAME` must be listed in `secrets.names`.
 
-Poppet hides these values if the server ever sends them back.
+Poppet hides credential and secret values if the server ever sends them back. It does not hide `env` values.
 
 ## Check your servers
 

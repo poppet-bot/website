@@ -11,7 +11,7 @@ Commands run as your user account. They can read, change, and delete anything yo
 
 ## How review works
 
-Before each command, Poppet reviews it before running anything. By default, Poppet sends a separate request to your current chat model, asking whether the command matches what you asked for. You can also switch to [Jev](#choose-a-command-reviewer), a dedicated command reviewer. The review sees only the command, working directory, timeout, and your message (or the task's prompt for a scheduled task).
+Before each command, Poppet reviews it before running anything. By default, Poppet sends a separate request to your current chat model, asking whether the command matches what you asked for. You can also switch to [Jev or Gemini](#choose-a-command-reviewer), dedicated command reviewers. The review sees only the command, working directory, timeout, the names of any [secrets](#give-a-command-a-secret) it asks for, and your message (or the task's prompt for a scheduled task).
 
 The review gives one of three answers:
 
@@ -27,7 +27,9 @@ The review is a second opinion, and it can be wrong. It reads the command, but n
 
 ## Choose a command reviewer
 
-By default, `commandReview.provider` is `model`, which uses the chat's active model (using a little of your provider quota per review). You can opt in to **Jev** (TypeSafe AI's System One reviewer) for Bash commands instead:
+By default, `commandReview.provider` is `model`, which uses the chat's active model (using a little of your provider quota per review). You can opt in to a dedicated reviewer for Bash commands instead: **Jev** (TypeSafe AI's System One reviewer) or **Gemini** (Google's Gemini Decisions API).
+
+To use Jev:
 
 ```sh
 poppet review jev login
@@ -44,7 +46,19 @@ poppet review use model
 poppet review jev logout
 ```
 
-Changing the reviewer with `poppet review use` takes effect after `poppet worker restart`. Key changes from `poppet review jev login` or `logout` apply on the next command review. If Jev is selected and fails or has no key configured, Poppet stops without running the command and never falls back to the chat model. `poppet doctor` checks local Jev credentials when Jev is selected.
+To use Gemini:
+
+```sh
+poppet review gemini login
+poppet review use gemini
+poppet worker restart
+```
+
+The Gemini reviewer shares its key with the [Gemini provider](providers/gemini.md), saved in `auth/gemini.json` or set with `POPPET_GEMINI_API_KEY`. If you already chat with Gemini, you can skip `login`. Use `--model <name>` with `poppet review use gemini` to choose a decision model (the default is `gemini-decision-1`).
+
+Either reviewer's key can also come from [1Password](secrets.md#api-keys).
+
+Changing the reviewer with `poppet review use` takes effect after `poppet worker restart`. Key changes from `login` or `logout` apply on the next command review. If Jev or Gemini is selected and fails or has no key configured, Poppet stops without running the command and never falls back to the chat model. `poppet doctor` checks the selected reviewer's local key.
 
 ## Approve a command
 
@@ -138,6 +152,26 @@ Commands that finished before the failure are not undone, so check your computer
 - Poppet sees the command's output and exit code. Long output is cut short.
 - Commands run in Bash, without your shell profile.
 
-Commands receive only a few basic environment variables, such as `HOME`, `PATH`, and `LANG`. Your API keys and other variables are not passed on. Commands can still read any file your account can, including saved credentials, so avoid keeping secrets where a command could find them.
+Commands receive only a few basic environment variables, such as `HOME`, `PATH`, and `LANG`, plus any [secrets](#give-a-command-a-secret) the command asks for. Your other API keys and variables are not passed on. Commands can still read any file your account can, including saved credentials, so avoid keeping secrets where a command could find them.
 
 If a command is interrupted, Poppet does not run it again. To keep a program running in the background, use your system's service manager rather than asking Poppet to start it.
+
+## Give a command a secret
+
+If you keep secrets in [1Password](secrets.md), you can let commands use some of them, for example a `GITHUB_TOKEN` for `gh`. List the names under `secrets.bash` in `config.json`:
+
+```json
+"secrets": {
+  "names": ["GITHUB_TOKEN"],
+  "bash": { "GITHUB_TOKEN": { "scheduled": true } }
+}
+```
+
+Poppet can then ask for a secret by name when it runs a command. The secret is set as an environment variable for that one command. Without `"scheduled": true`, scheduled tasks cannot ask for it.
+
+- The reviewer sees which secrets the command asks for, but never their values.
+- After Poppet reads untrusted content, such as a web page or command output, a command that asks for a secret always needs your approval. Interactive terminal chat and messaging gateways ask you. One-shot terminal commands, web chat, and scheduled tasks stop instead.
+- Saved approval rules never cover commands that ask for secrets, so **Always allow** is not offered for them.
+- Poppet replaces each secret value in the output with `[REDACTED]` before the model sees it.
+
+Redaction only catches the exact value. A command that encodes or changes a secret, for example with base64, can still reveal it. Review is what stops a command from sending a secret somewhere it should not go.

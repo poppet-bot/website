@@ -65,13 +65,14 @@ poppet --completions fish > ~/.config/fish/completions/poppet.fish
 | ------- | ------------ |
 | `setup` | Choose a provider and model, or revisit gateways and the worker once configured |
 | `setup provider` | Change the provider and model |
+| `setup model` | Change the model for your current provider |
 | `setup gateways` | Connect or remove messaging gateways |
 | `setup worker` | Set up or restart the background worker |
 | `config` | Show your settings and where Poppet found them |
 | `doctor` | Check your setup for problems |
 | `store status` | Show where your data is, and how many conversations it holds |
 
-`setup` needs an interactive terminal. On a fresh setup it connects a provider and model for terminal chat; once a model is saved, it lets you revisit the provider, gateways, or background worker. You review changes before saving. Sign-ins are saved immediately. Cancelling before you save keeps those sign-ins; stopping later keeps any completed saves. See [getting started](getting-started.md#2-run-setup) and [doctor](doctor.md).
+`setup` needs an interactive terminal. On a fresh setup it connects a provider and model for terminal chat; once a model is saved, it lets you revisit the provider, model, gateways, or background worker. `setup model` skips choosing a provider and signing in. You review changes before saving. Sign-ins are saved immediately. Cancelling before you save keeps those sign-ins; stopping later keeps any completed saves. See [getting started](getting-started.md#2-run-setup) and [doctor](doctor.md).
 
 ## Updates and rollback
 
@@ -151,18 +152,28 @@ See [answer approvals from the terminal](commands.md#answer-approvals-from-the-t
 
 | Command | What it does |
 | ------- | ------------ |
-| `review status` | Show Bash command review settings and Jev status |
-| `review use <model\|jev>` | Choose the chat model or Jev to review Bash commands |
-| `review jev login` | Save a Jev API key with hidden input |
-| `review jev status` | Show whether a Jev API key is configured |
-| `review jev logout` | Remove the saved Jev API key |
+| `review status` | Show Bash command review settings and reviewer status |
+| `review use <model\|jev\|gemini>` | Choose the chat model, Jev, or Gemini to review Bash commands |
+| `review jev login`, `review gemini login` | Save the reviewer's API key with hidden input |
+| `review jev status`, `review gemini status` | Show whether the reviewer's API key is configured |
+| `review jev logout`, `review gemini logout` | Remove the saved API key |
 
 | Option | Used with | What it does |
 | ------ | --------- | ------------ |
-| `--model <name>` | `review use jev` | Choose a Jev model ID or alias (defaults to `jev-latest`) |
-| `--json` | `review status`, `review jev status` | Print the result as JSON |
+| `--model <name>` | `review use jev`, `review use gemini` | Choose the reviewer's model (defaults to `jev-latest` or `gemini-decision-1`) |
+| `--json` | `review status`, `review jev status`, `review gemini status` | Print the result as JSON |
 
 Restart the worker after running `review use`. See [choose a command reviewer](commands.md#choose-a-command-reviewer).
+
+## Secrets
+
+| Command | What it does |
+| ------- | ------------ |
+| `secrets status` | Show the 1Password settings, where the token came from, and the allowed names, without values |
+| `secrets login` | Save a 1Password service account token with hidden input |
+| `secrets logout` | Remove the saved service account token |
+
+`secrets status` accepts `--json` and does not contact 1Password. See [secrets](secrets.md).
 
 ## HTTP API tokens
 
